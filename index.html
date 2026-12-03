@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINAL REVIEW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly, tidy study notebook; calm, clear, no clutter.
+   IDEA: "Un puente" (the packet's own title): a bridge of six arches, one per unit.
+   PICTURE: an orange band with a bridge silhouette; inside, the tool itself is the picture.
+   COLOUR and TYPE: Claude orange #D97757 fields, near-black ink, white or night ground; Lexend.
+   LAYOUT: sticky unit tabs on top; unit = topic cards with subtitle chips; each subtitle is its own page. */
+:root{color-scheme:light dark;--or:#D97757;--on:#24140c;--bg:light-dark(#ffffff,#181411);--card:light-dark(#fdf3ee,#241d19);--ink:light-dark(#1f1915,#f2ebe6);--mut:light-dark(#6a5d55,#b6a89e);--line:light-dark(#efdbd0,#3b3029);--link:light-dark(#a54b2e,#f2a487);--tint:light-dark(#fbe6dc,#3a2419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap;padding:10px 4px}
+.brand span{color:var(--or)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap}
+.tab:hover{background:var(--tint)}
+.tab[aria-current=true]{background:var(--or);color:var(--on)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.wrap{max-width:1100px;margin:0 auto}
+.hero,.uhead{background:var(--or);color:var(--on)}
+.hero .in{padding:clamp(28px,5vw,64px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.02;margin:0;letter-spacing:-.02em}
+.sub{margin:8px 0 0;font-size:17px}
+.hero svg{display:block;width:100%;height:auto;max-height:230px;margin-top:8px}
+.uhead .in{padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.uhead h1,.ph h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:4px 0 0;text-wrap:balance}
+.crumb{margin:0;font-size:14px}
+.crumb a{color:inherit}
+.h2{font-size:22px;margin:0 0 16px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.unit{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;background:var(--bg);transition:border-color .15s}
+.unit:hover{border-color:var(--or)}
+.unit h3{margin:0;font-size:24px;line-height:1.1}
+.en{color:var(--mut);margin:4px 0 0;font-size:15px}
+.unit ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.unit li{background:var(--card);border-radius:8px;padding:3px 9px;font-size:14px}
+.prog{margin:14px 0 0;font-size:13px;color:var(--mut)}
+.prog i{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.prog i b{display:block;height:100%;background:var(--or)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.topic{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px}
+.topic h2{margin:0;font-size:21px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;border:1.5px solid transparent}
+.chip:hover{border-color:var(--or)}
+.chip.done::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.chip[aria-current=page]{background:var(--or);color:var(--on)}
+.chip[aria-current=page]::before{background:var(--on)}
+.ph{padding:clamp(20px,3vw,36px) max(5vw,16px) 0}
+.subs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.subs .chip{flex:none}
+.page{padding:clamp(16px,3vw,28px) max(5vw,16px) 40px}
+.page h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 14px;line-height:1.1}
+.page h3{font-size:18px;margin:22px 0 8px}
+.page p{max-width:70ch}
+.lead{font-size:17px}
+.ex{background:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0;max-width:720px}
+.ex .es{margin:0;font-weight:500;font-size:17px}
+.ex .en{margin:2px 0 0;font-size:14px}
+.exs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));max-width:980px}
+.exs .ex{margin:0}
+.note{background:var(--tint);border-radius:12px;padding:12px 16px;margin:14px 0;max-width:720px}
+.note strong{color:var(--link)}
+.cjg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));max-width:980px}
+table{border-collapse:collapse;width:100%}
+.cj{max-width:520px;margin:8px 0}
+.cj caption{text-align:start;font-weight:700;font-size:18px;padding-bottom:6px;color:var(--link)}
+.cj caption span{font-weight:400;font-size:14px;color:var(--mut);margin-inline-start:6px}
+.cj th{font-weight:400;color:var(--mut);font-size:13px;text-align:start;padding:7px 8px 7px 0;width:22%;vertical-align:baseline}
+.cj td{padding:7px 12px 7px 0;font-size:16px;border-bottom:1px solid var(--line);vertical-align:baseline}
+.cj tr:last-child td{border-bottom:0}
+.cj td b,.tb b{color:var(--link)}
+.tb{max-width:820px;margin:10px 0}
+.tb th{text-align:start;font-size:14px;color:var(--mut);font-weight:500;padding:8px 10px;border-bottom:2px solid var(--line)}
+.tb td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td:first-child{font-weight:500}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 24px;margin:8px 0;max-width:980px}
+.voc div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.voc dt{font-weight:500}
+.voc dd{margin:0;color:var(--mut);text-align:end;font-size:15px}
+.uses{display:grid;gap:8px;max-width:820px}
+.use{display:grid;grid-template-columns:11em 1fr;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.use h3{margin:0;font-size:16px}
+.use h3 span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.use p{margin:0}
+.use .en{font-size:14px;margin:0 0 4px}
+.qc{display:grid;gap:10px;max-width:760px}
+.qc details{border:1.5px solid var(--line);border-radius:14px}
+.qc details[open]{border-color:var(--or)}
+.qc summary{cursor:pointer;padding:14px 16px;list-style:none;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.qc summary::-webkit-details-marker{display:none}
+.qc summary::after{content:"Ver";flex:none;font-size:13px;background:var(--card);border-radius:999px;padding:4px 12px;color:var(--mut)}
+.qc details[open] summary::after{content:"Ocultar"}
+.qc details p{margin:0;padding:0 16px 14px;color:var(--link);font-weight:500}
+.pick .chips{margin:6px 0 10px}
+.pick button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pick button:hover{border-color:var(--or)}
+.pick button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on)}
+.pn{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:0 max(5vw,16px) 48px}
+.pn a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 18px;border-radius:14px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);max-width:100%}
+.pn a:hover{border-color:var(--or)}
+.pn a small{color:var(--mut);font-size:13px}
+.pn .nx{margin-inline-start:auto;text-align:end;background:var(--or);border-color:var(--or);color:var(--on)}
+.pn .nx small{color:var(--on)}
+.view{animation:up .25s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}.unit{transition:none}}
+@media(max-width:600px){
+  .brand{font-size:15px}
+  table{font-size:14px}
+  .use{grid-template-columns:1fr}
+  .cj th{width:26%}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-weight:400;font-size:13px;white-space:normal}.stack td:empty{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio">FINAL <span>REVIEW</span></a>
+  <nav class="tabs" id="tabs" aria-label="Unidades"></nav>
+</header>
+<main id="app"><p class="band">Cargando…</p></main>
+<script>
+{
+/* ---------- helpers ---------- */
+const P=['yo','tú','él, ella, Ud.','nosotros','vosotros','ellos, ellas, Uds.'];
+const RP=['me','te','se','nos','os','se'];
+const END={ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']};
+const sp=inf=>{const r=inf.endsWith('se');const v=r?inf.slice(0,-2):inf;return{r,v,stem:v.slice(0,-2),t:v.slice(-2)}};
+const refl=(f,r)=>r?f.map((x,i)=>RP[i]+' '+x):f;
+const swap=(s,a,b)=>{const i=s.lastIndexOf(a);return s.slice(0,i)+b+s.slice(i+1)};
+const reg=inf=>{const{stem,t}=sp(inf);return END[t].map(e=>stem+e)};
+const presStem=(inf,ch)=>{const{r,stem,t}=sp(inf);const[a,b]=ch.split('>');const ns=swap(stem,a,b);return refl(END[t].map((e,i)=>i===3||i===4?stem+e:'<b>'+ns+e+'</b>'),r)};
+const pretReg=inf=>{const{r,v,stem,t}=sp(inf);const e=t==='ar'?['é','aste','ó','amos','asteis','aron']:['í','iste','ió','imos','isteis','ieron'];const f=e.map(x=>stem+x);if(t==='ar'){const y={car:'qué',gar:'gué',zar:'cé'}[v.slice(-3)];if(y)f[0]='<b>'+v.slice(0,-3)+y+'</b>'}return refl(f,r)};
+const pretStem=(inf,ch)=>{const{r,stem}=sp(inf);const[a,b]=ch.split('>');const ns=swap(stem,a,b);return refl(['í','iste','ió','imos','isteis','ieron'].map((x,i)=>i===2||i===5?'<b>'+ns+x+'</b>':stem+x),r)};
+const pi=(s,j)=>['e','iste','o','imos','isteis',j?'eron':'ieron'].map(x=>s+x);
+
+const x=(es,en)=>`<div class="ex"><p class="es">${es}</p><p class="en">${en}</p></div>`;
+const xs=(...a)=>`<div class="exs">${a.map(p=>x(p[0],p[1])).join('')}</div>`;
+const voc=l=>`<dl class="voc">${l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const cj=(name,f,n)=>`<table class="cj"><caption>${name}${n?`<span>${n}</span>`:''}</caption><tbody>${[0,1,2].map(i=>`<tr><th>${P[i]}</th><td>${f[i]}</td><th>${P[i+3]}</th><td>${f[i+3]}</td></tr>`).join('')}</tbody></table>`;
+const grid=(...t)=>`<div class="cjg">${t.join('')}</div>`;
+const note=(h,t)=>`<div class="note"><strong>${h}</strong> ${t}</div>`;
+const tb=(head,rows,stack)=>`<table class="tb${stack?' stack':''}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const uses=l=>`<div class="uses">${l.map(([es,en,ex])=>`<div class="use"><h3>${es}<span>${en}</span></h3><div>${ex.map(([a,b])=>`<p>${a}</p><p class="en">${b}</p>`).join('')}</div></div>`).join('')}</div>`;
+const qc=l=>['Repaso rápido',`<p class="lead">Answer in your head, then tap to check.</p><div class="qc">${l.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`];
+
+/* ---------- verb data ---------- */
+const PI={
+ hacer:['hago','haces','hace','hacemos','hacéis','hacen'],
+ dar:['doy','das','da','damos','dais','dan'],
+ traer:['traigo','traes','trae','traemos','traéis','traen'],
+ salir:['salgo','sales','sale','salimos','salís','salen'],
+ poner:['pongo','pones','pone','ponemos','ponéis','ponen'],
+ ver:['veo','ves','ve','vemos','veis','ven'],
+ decir:['digo','dices','dice','decimos','decís','dicen'],
+ tener:['tengo','tienes','tiene','tenemos','tenéis','tienen'],
+ 'oír':['oigo','oyes','oye','oímos','oís','oyen'],
+ venir:['vengo','vienes','viene','venimos','venís','vienen'],
+ ir:['voy','vas','va','vamos','vais','van'],
+ estar:['estoy','estás','está','estamos','estáis','están'],
+ ser:['soy','eres','es','somos','sois','son'],
+ saber:['sé','sabes','sabe','sabemos','sabéis','saben'],
+ conocer:['conozco','conoces','conoce','conocemos','conocéis','conocen']
+};
+const EIE=[['cerrar','to close'],['comenzar','to begin'],['despertarse','to wake up'],['divertirse','to have fun'],['empezar','to begin'],['entender','to understand'],['mentir','to lie'],['pensar (en)','to think (about)'],['pensar + inf.','to plan to'],['perder','to lose'],['preferir','to prefer'],['querer','to want'],['sentarse','to sit down'],['sentirse','to feel'],['venir','to come']];
+const OUE=[['acordarse (de)','to remember'],['acostarse','to go to bed'],['almorzar','to eat lunch'],['contar','to tell, to count'],['costar','to cost'],['dormir','to sleep'],['dormirse','to fall asleep'],['encontrar','to find'],['morir','to die'],['poder','to be able to, can'],['probar','to try (food)'],['probarse','to try on (clothes)'],['recordar','to remember'],['volver','to return']];
+const EI=[['decir','to say'],['pedir','to ask for'],['servir','to serve'],['vestirse','to get dressed'],['repetir','to repeat'],['seguir','to follow'],['desvestir','to undress']];
+const PRETSTEM=[['pedir','e>i'],['vestirse','e>i'],['repetir','e>i'],['dormir','o>u'],['preferir','e>i'],['mentir','e>i'],['seguir','e>i'],['morir','o>u'],['servir','e>i'],['sentirse','e>i'],['conseguir','e>i'],['divertirse','e>i']];
+
+const V={};
+V.reg={hablar:{f:reg('hablar')},comer:{f:reg('comer')},vivir:{f:reg('vivir')}};
+V.presIrr={};for(const k in PI)V.presIrr[k]={f:PI[k]};
+V.stem={};
+[[EIE,'e>ie'],[OUE,'o>ue'],[EI,'e>i']].forEach(([l,c])=>l.forEach(([w])=>{const v=w.split(' ')[0];if(V.stem[v])return;const irr=v==='decir'||v==='venir';V.stem[v]={f:irr?PI[v].map((f,i)=>i===3||i===4?f:'<b>'+f+'</b>'):presStem(v,c),n:c.replace('>',' → ')+(irr?' + irregular yo':'')}}));
+V.stem.jugar={f:presStem('jugar','u>ue'),n:'u → ue'};
+V.stem.seguir.f[0]='<b>sigo</b>';
+V.pretReg={};
+['hablar','aprender','escribir','recibir','abrir','cerrar','pensar','comenzar','empezar','buscar','aparcar','pagar','cargar'].forEach(v=>V.pretReg[v]={f:pretReg(v)});
+V.pretReg.leer={f:['leí','leíste','<b>leyó</b>','leímos','leísteis','<b>leyeron</b>']};
+V.pretReg['oír']={f:['oí','oíste','<b>oyó</b>','oímos','oísteis','<b>oyeron</b>']};
+V.pretReg.creer={f:['creí','creíste','<b>creyó</b>','creímos','creísteis','<b>creyeron</b>']};
+V.pretIrr={andar:{f:pi('anduv')},estar:{f:pi('estuv')},hacer:{f:['hice','hiciste','<b>hizo</b>','hicimos','hicisteis','hicieron']},poder:{f:pi('pud')},poner:{f:pi('pus')},querer:{f:pi('quis')},saber:{f:pi('sup')},tener:{f:pi('tuv')},venir:{f:pi('vin')},decir:{f:pi('dij',1)},traer:{f:pi('traj',1)},conducir:{f:pi('conduj',1)},traducir:{f:pi('traduj',1)},dar:{f:['di','diste','dio','dimos','disteis','dieron']},ver:{f:['vi','viste','vio','vimos','visteis','vieron']},'ir / ser':{f:['fui','fuiste','fue','fuimos','fuisteis','fueron']}};
+V.pretStem={};PRETSTEM.forEach(([v,c])=>V.pretStem[v]={f:pretStem(v,c),n:c.replace('>',' → ')});
+
+const pick=set=>{const k=Object.keys(V[set]);const d=V[set][k[0]];return `<div class="pick" data-set="${set}"><div class="chips">${k.map((v,i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div><div class="pane">${cj(k[0],d.f,d.n)}</div></div>`};
+const full=set=>['Tablas completas',`<p class="lead">Tap a verb to see its full conjugation. Changed forms are in colour.</p>${pick(set)}`];
+
+/* ---------- content ---------- */
+const U=[
+{id:'u-presente',es:'El presente',en:'The present tense',topics:[
+ {id:'regulares',es:'Verbos regulares',en:'Regular -ar, -er, -ir verbs',pages:[
+  ['Las terminaciones',`<p class="lead">To conjugate, remove <b>-ar</b>, <b>-er</b> or <b>-ir</b> and add the ending that matches the subject.</p>
+   ${tb(['','-ar','-er','-ir'],P.map((p,i)=>[p,'-'+END.ar[i],'-'+END.er[i],'-'+END.ir[i]]))}
+   <h3>Modelos</h3>${grid(cj('hablar',V.reg.hablar.f),cj('comer',V.reg.comer.f),cj('vivir',V.reg.vivir.f))}
+   ${note('Fíjate:','-er and -ir share every ending except <b>nosotros</b> (-emos / -imos) and <b>vosotros</b> (-éis / -ís).')}`],
+  ['Vocabulario -ar',voc([['bailar','to dance'],['buscar','to look for'],['cantar','to sing'],['charlar','to chat'],['descansar','to rest'],['desear','to desire, to want'],['enseñar','to teach'],['escuchar','to listen (to)'],['estudiar','to study'],['hablar','to speak, to talk'],['llamar (por teléfono)','to call (on the phone)'],['llegar a tiempo','to arrive on time'],['llevar','to take, to carry'],['memorizar','to memorize'],['mirar','to watch'],['navegar la red','to surf the web'],['necesitar','to need'],['pagar (el alquiler)','to pay (the rent)'],['pasar (mucho) tiempo','to spend (a lot of) time'],['practicar (un deporte)','to practice (a sport)'],['preparar','to prepare'],['regresar (a casa)','to return (home)'],['repasar','to review'],['tocar (la guitarra)','to play (the guitar)'],['tomar (apuntes, una clase)','to take (notes, a class)'],['tomar (café, cerveza)','to drink (coffee, beer)'],['tomar el sol','to sunbathe'],['trabajar','to work'],['viajar','to travel'],['visitar (a la familia)','to visit (family)']])],
+  ['Vocabulario -er / -ir',`<h3>Verbos -er</h3>${voc([['aprender','to learn'],['beber','to drink'],['comer','to eat'],['comprender','to understand'],['correr','to run'],['creer (que)','to think, to believe (that)'],['leer','to read']])}
+   <h3>Verbos -ir</h3>${voc([['abrir','to open'],['asistir (a)','to attend (a class)'],['escribir','to write'],['recibir','to receive'],['vivir','to live']])}`],
+  qc([['Yo ___ mucho en la clase de economía. (aprender)','aprendo'],['Ellos ___ composiciones todas las semanas. (escribir)','escriben'],['¿Dónde ___ tus padres? (vivir)','viven'],['¿___ vosotros en la biblioteca o en casa? (estudiar)','Estudiáis'],['Isabel Allende ___ novelas. (escribir)','escribe']])
+ ]},
+ {id:'verbo-inf',es:'Verbo + infinitivo',en:'Verb + infinitive',pages:[
+  ['La idea',`<p class="lead">The <b>infinitive</b> is the unconjugated verb: it ends in -ar, -er or -ir (<i>hablar</i> = to speak, <i>buscar</i> = to look for).</p>
+   <p>Just like in English, you can conjugate the first verb and leave the second in the infinitive. Two common ones: <b>desear</b> (to want, wish) and <b>necesitar</b> (to need).</p>
+   ${xs(['Nosotros deseamos descansar.','We want to rest.'],['Yo necesito estudiar para el examen.','I need to study for the exam.'])}`],
+  ['Expresiones con infinitivo',`<p class="lead">Impersonal expressions (the subject is “it”) are also followed by the infinitive.</p>
+   ${xs(['Es necesario tomar apuntes en clase.','It’s necessary to take notes in class.'],['Me gusta bailar en las discotecas.','I like to dance at clubs.'])}
+   <h3>Tener que + infinitivo</h3><p><b>Tener que</b> is always followed by an infinitive: to have to do something.</p>
+   ${xs(['Nosotros tenemos que estudiar.','We have to study.'],['Tengo que irme.','I have to go.'])}`],
+  qc([['Yo ___ (necesitar) repasar mis notas de español.','necesito'],['Él ___ (necesitar) memorizar el vocabulario.','necesita'],['Vosotros ___ (desear) escuchar música moderna.','deseáis'],['Es necesario ___ en la clase. (to take notes)','tomar apuntes'],['Nosotros ___ ___ estudiar. (to have to)','tenemos que']])
+ ]},
+ {id:'ir-a',es:'Ir a + infinitivo',en:'Going to (near future)',pages:[
+  ['El verbo ir',`<p class="lead"><b>Ir</b> (to go) is irregular.</p>${cj('ir',PI.ir)}
+   ${x('Mario va a Chile en avión.','Mario goes / is going to Chile by plane.')}`],
+  ['El futuro próximo',`<p class="lead"><b>ir + a + infinitivo</b> = to be going to (do something).</p>
+   ${xs(['Voy a estudiar mañana por la mañana.','I am going to study tomorrow morning.'],['Ella va a leer la carta.','She is going to read the letter.'])}
+   ${note('Recuerda:','to say you are going <i>somewhere</i>, use ir a + place: <i>Voy al taller.</i> (a + el = al)')}`],
+  qc([['Nosotros ___ ___ estudiar mañana.','vamos a'],['Tú ___ ___ tomar el examen de biología.','vas a'],['¿Quiénes ___ ___ ir al cine el sábado?','van a'],['Yo ___ ___ terminar mi tarea esta noche.','voy a']])
+ ]},
+ {id:'irregulares',es:'Verbos irregulares',en:'Irregular present verbs',pages:[
+  ['Irregular en yo',`<p class="lead">These verbs are irregular only in the <b>yo</b> form. Every other form is regular.</p>
+   ${tb(['Infinitivo','yo','English'],[['hacer','<b>hago</b>','to make, to do'],['dar','<b>doy</b>','to give'],['traer','<b>traigo</b>','to bring'],['salir','<b>salgo</b>','to leave'],['poner','<b>pongo</b>','to put'],['ver','<b>veo</b>','to see']])}
+   ${xs(['Hago mi tarea todas las tardes.','I do my homework every afternoon.'],['Salgo de la biblioteca.','I leave the library.'])}`],
+  ['Más cambios',`<p class="lead">These are irregular in <b>yo</b> and also change in other persons.</p>
+   ${grid(cj('decir',PI.decir,'to say'),cj('tener',PI.tener,'to have'),cj('oír',PI['oír'],'to hear'),cj('venir',PI.venir,'to come'))}`],
+  full('presIrr'),
+  qc([['Yo ___ 16 años. (tener)','tengo'],['Yo ___ mis libros en el escritorio. (poner)','pongo'],['Yo ___ la verdad. (decir)','digo'],['Nosotros ___ del Perú. (venir)','venimos'],['Yo ___ música todos los días. (oír)','oigo']])
+ ]},
+ {id:'raiz',es:'Cambio de raíz',en:'Stem-changing verbs',pages:[
+  ['La regla',`<p class="lead">The <b>stem</b> is what is left after you remove -ar, -er or -ir. In stem-changing verbs the last vowel of the stem changes in <b>yo, tú, él</b> and <b>ellos</b>, never in <b>nosotros</b> or <b>vosotros</b>.</p>
+   ${grid(cj('entender',presStem('entender','e>ie'),'e → ie'),cj('almorzar',presStem('almorzar','o>ue'),'o → ue'),cj('pedir',presStem('pedir','e>i'),'e → i'))}
+   ${note('Solo uno:','<b>jugar</b> is the only u → ue verb: juego, juegas, juega, jugamos, jugáis, juegan.')}`],
+  ['E → IE',voc(EIE)],
+  ['O → UE',voc(OUE.concat([['jugar (u → ue)','to play']]))],
+  ['E → I',voc(EI)],
+  full('stem'),
+  qc([['Yo no ___ portugués. (entender)','entiendo'],['Ellos ___ bien en este hotel. (dormir)','duermen'],['Ud. ___ baloncesto los domingos. (jugar)','juega'],['Nosotros ___ viajar a Chile. (pensar)','pensamos (no change in nosotros)'],['Vosotros ___ a Puerto Rico cada marzo. (volver)','volvéis (no change in vosotros)']])
+ ]},
+ {id:'reflexivos',es:'Verbos reflexivos',en:'Reflexive verbs',pages:[
+  ['La idea',`<p class="lead">With reflexive verbs the subject does the action to or for itself. The infinitive ends in <b>-se</b>, and the reflexive pronoun is always used.</p>
+   ${tb(['','bañarse','English'],[['yo','<b>me</b> baño','I bathe myself'],['tú','<b>te</b> bañas','you bathe yourself'],['él, ella, Ud.','<b>se</b> baña','he / she bathes, you bathe'],['nosotros','<b>nos</b> bañamos','we bathe ourselves'],['vosotros','<b>os</b> bañáis','you all bathe yourselves'],['ellos, ellas, Uds.','<b>se</b> bañan','they bathe, you all bathe']])}`],
+  ['Posición del pronombre',`<p class="lead">The pronoun has three possible places.</p>
+   <h3>1. Before a conjugated verb</h3>${x('Me pongo la camisa.','I put on my shirt.')}
+   <h3>2. Attached to an infinitive</h3>${x('Me voy a poner la camisa. = Voy a ponerme la camisa.','I’m going to put on my shirt.')}
+   <h3>3. Attached to a present participle</h3>${x('Me estoy poniendo la camisa. = Estoy poniéndome la camisa.','I’m putting on my shirt.')}`],
+  ['Ropa y cuerpo',`<p class="lead">With clothing and body parts, Spanish uses the article (<i>el, la, los, las</i>), not a possessive.</p>
+   ${xs(['Te quitas la camisa.','You take off your shirt.'],['Te cepillas los dientes.','You brush your teeth.'])}`],
+  ['Vocabulario',voc([['acordarse (de) (o → ue)','to remember'],['afeitarse','to shave'],['bañarse','to bathe'],['casarse con','to marry'],['cepillarse el pelo','to brush your hair'],['cepillarse los dientes','to brush your teeth'],['divertirse (e → ie)','to have fun'],['dormirse (o → ue)','to fall asleep'],['ducharse','to shower'],['lavarse las manos','to wash your hands'],['levantarse','to get up'],['llamarse','to be called, named'],['maquillarse','to put on makeup'],['olvidarse (de)','to forget'],['peinarse','to comb'],['ponerse la ropa','to put on clothes'],['probarse (o → ue)','to try on (clothes)'],['quitarse la ropa','to take off clothes'],['sentarse (e → ie)','to sit down'],['sentirse (e → ie)','to feel'],['vestirse (e → i)','to get dressed']])],
+  qc([['Todas las mañanas yo ___ temprano. (despertarse)','me despierto'],['Antes de comer, nosotros ___ las manos. (lavarse)','nos lavamos'],['Voy a ___ los zapatos. (ponerse)','ponerme (or: Me voy a poner los zapatos.)'],['Ella ___ a las 9 de la noche. (dormirse)','se duerme'],['Tú ___ con tu ropa favorita. (vestirse)','te vistes']])
+ ]},
+ {id:'progresivo',es:'Estar + gerundio',en:'Present progressive',pages:[
+  ['La estructura',`<p class="lead">The present progressive describes an action happening <b>right now</b>: <b>estar + present participle (gerundio)</b>.</p>${cj('estar',PI.estar)}
+   ${xs(['Estamos leyendo una novela.','We are reading a novel.'],['Él está durmiendo en la clase.','He is sleeping in class.'])}`],
+  ['Formar el gerundio',`<p class="lead">Remove the ending and add:</p>
+   ${tb(['Infinitivo','Terminación','Gerundio'],[['-ar','-ando','llegar → <b>llegando</b> (arriving)'],['-er','-iendo','comer → <b>comiendo</b> (eating)'],['-ir','-iendo','escribir → <b>escribiendo</b> (writing)']])}`],
+  ['Gerundios especiales',`<h3>-ir stem changers: e → i, o → u</h3>${voc([['decir','diciendo'],['pedir','pidiendo'],['servir','sirviendo'],['dormir','durmiendo'],['morir','muriendo']])}
+   <h3>Stem ends in a vowel: -yendo</h3>${voc([['leer','leyendo'],['traer','trayendo'],['oír','oyendo']])}`],
+  ['¡Cuidado!',`${note('Sin estar no funciona:','without a form of estar you are only saying “I reading”.')}
+   ${note('Ir:','to say you are going somewhere, just say <i>Voy a…</i>, not <i>estoy yendo</i>.')}
+   ${x('Voy al taller para hablar con Federico.','I’m going to the shop to talk with Federico.')}
+   <p>The simple present can also mean “-ing”:</p>${x('Mario espera a Jaime.','Mario is waiting for Jaime.')}
+   <p>A <b>-ndo</b> form can never be the subject. Use the infinitive or a noun instead:</p>
+   ${xs(['Correr es bueno para la salud.','Running is good for your health.'],['El esquí (Esquiar) es un deporte de invierno.','Skiing is a winter sport.'])}`],
+  qc([['Estudio español. →','Estoy estudiando español.'],['Corremos por el parque. →','Estamos corriendo por el parque.'],['Leo un libro en inglés. →','Estoy leyendo un libro en inglés.'],['El colegio construye una nueva biblioteca. →','El colegio está construyendo una nueva biblioteca.'],['Bebo agua. →','Estoy bebiendo agua.']])
+ ]}
+]},
+{id:'u-adjetivos',es:'Adjetivos y posesión',en:'Adjectives, possession, demonstratives',topics:[
+ {id:'adjetivos',es:'Los adjetivos',en:'Agreement and placement',pages:[
+  ['Género y número',`<p class="lead">Adjectives agree in <b>gender</b> and <b>number</b> with the noun. The articles change too.</p>
+   ${tb(['','Masculino','Femenino'],[['singular','el chico alto / un chico alto','la chica alta / una chica alta'],['plural','los chicos altos / unos chicos altos','las chicas altas / unas chicas altas']],true)}
+   <h3>-e: same for both genders</h3>${x('un libro verde · una planta verde · unos libros verdes','a green book · a green plant · some green books')}
+   <h3>-ista: same for both genders</h3>${x('Ella / Él es un(a) estudiante optimista.','She / He is an optimistic student.')}
+   <h3>Consonant: nationality and -or add -a</h3>${xs(['Mi padre es inglés. Mi madre es inglesa.','My father / mother is English.'],['Mi padre es español. Mi madre es española.','My father / mother is Spanish.'],['Mi padre es conservador. Mi madre es conservadora.','conservative'],['Mi padre es leal. Mi madre es leal.','loyal (no -a added)'])}`],
+  ['Formas cortas',`<p class="lead">Before a <b>masculine singular</b> noun these drop the final -o:</p>
+   ${voc([['bueno → buen','good'],['malo → mal','bad'],['uno → un','one, a'],['primero → primer','first'],['tercero → tercer','third']])}
+   ${xs(['Tengo un buen libro con fotos de México.','I have a good book with photos of Mexico.'],['Juan es siempre el primer estudiante de llegar.','Juan is always the first student to arrive.'])}
+   <h3>Grande → gran</h3><p>Before any singular noun (masculine or feminine). The meaning changes from “large” to “great, impressive”.</p>${x('Nuestro profesor de español es un gran hombre.','Our Spanish teacher is a great man.')}
+   <h3>Pobre</h3>${xs(['el hombre pobre','the poor man (no money)'],['el pobre hombre','the poor man (unlucky)'])}`],
+  ['Posición',`<p class="lead">Adjectives that describe <b>qualities</b> go after the noun. Adjectives of <b>quantity</b> go before it.</p>
+   ${xs(['Hay cinco estudiantes ingleses en esta clase.','There are five English students in this class.'],['Nosotros tenemos muchas clases interesantes.','We have many interesting classes.'])}`],
+  ['Bueno vs. bien',`<p class="lead"><b>Bueno</b> is an adjective: it describes a noun. <b>Bien</b> is an adverb: it describes a verb, an adjective or another adverb.</p>
+   ${x('Siempre hago la tarea bien y recibo buenas notas.','I always do the homework well and get good grades.')}`],
+  qc([['Tengo un ___ libro. (bueno)','buen'],['Mi madre es ___. (inglés)','inglesa'],['Ellas son ___. (optimista)','optimistas'],['Es un ___ hombre. (great)','gran'],['unas plantas ___ (verde)','verdes']])
+ ]},
+ {id:'posesivos',es:'Adjetivos posesivos',en:'Possessive adjectives',pages:[
+  ['Las formas',tb(['Singular','Plural','English'],[['mi','mis','my'],['tu','tus','your (informal)'],['su','sus','his, her, your (formal)'],['nuestro, nuestra','nuestros, nuestras','our'],['vuestro, vuestra','vuestros, vuestras','your (plural, informal, Spain)'],['su','sus','their, your (plural, formal)']],true)],
+  ['Las reglas',`<h3>1. They go before the noun</h3>${x('tus amigos','your friends')}
+   <h3>2. All agree in number; only nuestro and vuestro agree in gender</h3>${xs(['mis amigas','my friends'],['nuestras amigas','our friends'])}
+   <h3>3. They agree with the thing owned, not the owner</h3>${x('El profesor escribe sus notas en su cuaderno.','The professor writes his grades in his notebook.')}`],
+  ['Su y “de él”',`<p class="lead"><b>Su / sus</b> can mean his, her, your or their. To be clear, use <b>de + él, ella, usted, ellos, ellas</b> or a name.</p>
+   ${xs(['—Es su coche.','It’s his / her / your car.'],['—¿De quién es?','Whose is it?'],['—Es de ella.','It’s hers.'])}`],
+  qc([['(my) ___ lápices','mis'],['(our) ___ biblioteca','nuestra'],['(your, vosotros) ___ residencias','vuestras'],['Son las amigas de ellos. →','Son sus amigas.'],['Son las novelas de nosotros. →','Son nuestras novelas.']])
+ ]},
+ {id:'a-personal',es:'La a personal, al y del',en:'Personal a, contractions, possession with de',pages:[
+  ['La a personal',`<p class="lead">Put <b>a</b> before the direct object when it is:</p>
+   ${uses([['Una persona definida','a specific person',[['Invita a su amigo.','He invites his friend.']]],['Un animal doméstico','a pet',[['Admira al perro.','He admires the dog.']]],['Un lugar sin artículo','a place name without article',[['Quiere visitar a México.','He wants to visit Mexico.'],['Quiere visitar la Argentina.','He wants to visit Argentina. (article → no a)']]],['Alguien, nadie','someone, no one',[['No veo a nadie.','I don’t see anyone.']]]])}`],
+  ['Excepciones',`<p class="lead">The personal <b>a</b> is never translated into English, and it is <b>not</b> used after <b>tener</b>.</p>
+   ${xs(['Tengo un amigo.','I have a friend.'],['Tiene un caballo.','He has a horse.'])}`],
+  ['Al y del',`<p class="lead">Spanish has only two contractions:</p>${tb(['','',''],[['a + el','=','<b>al</b>'],['de + el','=','<b>del</b>']])}
+   ${xs(['Va al cine.','He goes to the movies.'],['Conozco al profesor.','I know the teacher.'],['Son los libros del profesor.','They are the teacher’s books.'],['Caminamos al mercado.','We walk to the market.'])}`],
+  ['La posesión con de',`<p class="lead">There is no ’s in Spanish. Use <b>de</b> (or <b>del</b>, <b>de la</b>…) before the owner.</p>
+   ${xs(['el perro de Sara','Sara’s dog (the dog of Sara)'],['el perro del muchacho','the boy’s dog'],['el perro de la muchacha','the girl’s dog'])}`],
+  qc([['Conozco ___ profesor.','al'],['Son los libros ___ profesor.','del'],['No veo ___ nadie.','a'],['Tengo ___ un amigo. (personal a?)','Nothing: no personal a after tener.'],['José Manuel visita ___ director los fines de semana.','al']])
+ ]},
+ {id:'demostrativos',es:'Los demostrativos',en:'This, that, that over there',pages:[
+  ['Adjetivos',`<p class="lead">They point out distance. They go before the noun and agree in gender and number. The masculine singular does <b>not</b> end in -o.</p>
+   ${tb(['Distancia','Masc.','Fem.','English'],[['near the speaker','este / estos','esta / estas','this / these'],['near the listener','ese / esos','esa / esas','that / those'],['far from both','aquel / aquellos','aquella / aquellas','that / those over there']],true)}
+   ${xs(['Este libro es nuevo.','This book (near me) is new.'],['Esas camisas son rojas.','Those shirts (near you) are red.'],['Aquellas chicas son altas.','Those girls over there are tall.'])}`],
+  ['Pronombres',`<p class="lead">The same words can replace a noun. They agree with the noun they replace.</p>
+   ${x('este libro y aquel (= aquel libro)','this book and that one')}
+   ${note('Nota:','older texts write the pronouns with an accent: éste, ése, aquél.')}`],
+  ['Formas neutras',`<p class="lead"><b>esto, eso, aquello</b> refer to ideas, statements or unknown things. They never change form.</p>
+   ${xs(['Pablo siempre llega tarde, y eso no le gusta al maestro.','Pablo always arrives late, and the teacher doesn’t like that.'],['Su padre está enfermo, y esto lo pone triste.','His father is sick, and this makes him sad.'])}
+   <p>Once the noun is known, switch to the matching form:</p>${xs(['¿Qué es esto? —Es una flor.','What is this? —It’s a flower.'],['¿Es bonita esta flor? —Sí.','Is this flower pretty? —Yes.'])}`],
+  qc([['Me gustan ___ calcetines porque son de lana. (these)','estos'],['¿Qué es ___? (unknown thing)','esto'],['___ problemas son fáciles de resolver. (these)','Estos'],['El chico nunca llega a tiempo y ___ enoja a su novia.','eso (an idea)'],['Estas casas y ___ allá son las más caras.','aquellas']])
+ ]}
+]},
+{id:'u-ser',es:'Ser, estar, saber, conocer',en:'To be and to know',topics:[
+ {id:'ser-estar',es:'Ser y estar',en:'Two verbs “to be”',pages:[
+  ['Usos de ser',`${cj('ser',PI.ser)}${uses([['Personalidad y físico','traits',[['Soy alto y rubio.','I am tall and blond.']]],['Nacionalidad','nationality',[['Somos españoles.','We are Spanish.']]],['Origen','origin',[['Ella es de Sevilla.','She is from Seville.']]],['Material','material',[['La camisa es de algodón.','The shirt is made of cotton.']]],['Ser + sustantivo','identity',[['Somos estudiantes.','We are students.']]],['La hora y la fecha','time and dates',[['Es la una y cuarto.','It’s 1:15.'],['Hoy es el 15 de octubre.','Today is October 15.']]],['Posesión','possession',[['El cuaderno es de Jaime.','It’s Jaime’s notebook.']]],['Eventos (en)','where something takes place',[['El concierto es en el PAC.','The concert is in the PAC.']]]])}`],
+  ['Usos de estar',`${cj('estar',PI.estar)}${uses([['Condiciones','physical and emotional states',[['Estamos enfermos.','We are sick.'],['Mi gato está muerto.','My cat is dead.']]],['Lugar','location',[['Sevilla está en España.','Seville is in Spain.'],['Tú estás aquí.','You are here.']]],['Presente progresivo','action in progress',[['Estamos estudiando.','We are studying.']]]])}`],
+  ['Cambia el significado',`<p class="lead">Some adjectives mean different things with ser and estar.</p>
+   ${tb(['Adjetivo','con ser','con estar'],[['aburrido','boring: Este filme es aburrido.','bored: Estoy aburrido.'],['listo','smart: Alfie es listo.','ready: Raffie está listo para ir a Europa.'],['malo','bad, evil: Juanito es malo.','sick: Juanito está malo.'],['rico','rich: Luis es rico.','tasty: Esta pizza está rica.'],['verde','green: El auto es verde.','unripe: La banana está verde.']],true)}`],
+  qc([['El parque ___ cerca.','está (location)'],['El reloj ___ de oro.','es (material)'],['Esta pizza de cuatro quesos ___ rica.','está (tasty)'],['Berta siempre dice la verdad; Berta ___ honesta.','es (personality)'],['Tengo una A en español; ___ alegre.','estoy (emotion)']])
+ ]},
+ {id:'saber-conocer',es:'Saber y conocer',en:'Two verbs “to know”',pages:[
+  ['Saber',`${cj('saber',PI.saber)}<h3>1. Facts and information</h3>${xs(['Tú sabes mi número de teléfono.','You know my phone number.'],['Nosotros sabemos el alfabeto español.','We know the Spanish alphabet.'])}
+   <h3>2. Saber + infinitivo = to know how to</h3>${x('Yo no sé hablar inglés muy bien.','I don’t know how to speak English very well.')}`],
+  ['Conocer',`${cj('conocer',PI.conocer)}<h3>1. People, places, things you are familiar with</h3>${xs(['Yo conozco a tu hermano.','I know your brother.'],['Tu madre conoce la ciudad de Boston muy bien.','Your mother knows Boston very well.'],['¿Conoces los libros de Stephen King?','Are you familiar with Stephen King’s books?'])}
+   <h3>2. To meet someone for the first time</h3>${x('Raquel desea conocer a Rosario.','Raquel wants to meet Rosario.')}
+   ${note('-zco:','the yo form of conocer is <b>conozco</b>. Conducir and traducir follow the same pattern: conduzco, traduzco.')}`],
+  ['¿Cuál uso?',tb(['Lo que sabes','Verbo','Ejemplo'],[['a person','conocer a','Conozco a Angelina Jolie.'],['a place, a city','conocer','Conozco Los Ángeles.'],['works of an author','conocer','Conozco las obras de Dante.'],['a fact, information','saber','Sé la dirección de Aída.'],['how to do something','saber + inf.','Sé tocar un instrumento.']],true)],
+  qc([['Yo no ___ a Juan.','conozco'],['¿Tú ___ París?','conoces'],['Yo no ___ tocar el piano.','sé'],['¿___ tú dónde está el PAC?','Sabes'],['Quiero ___ a Brad Pitt.','conocer (to meet)']])
+ ]}
+]},
+{id:'u-pronombres',es:'Los pronombres',en:'Object pronouns and gustar',topics:[
+ {id:'directo',es:'Complemento directo',en:'Direct object pronouns',pages:[
+  ['¿Qué es?',`<p class="lead">The direct object answers <b>what?</b> or <b>whom?</b> A pronoun replaces it so you don’t repeat the noun.</p>
+   ${tb(['Sentence','Question','Direct object'],[['I study Spanish.','What do I study?','Spanish'],['We send the mail.','What do we send?','the mail'],['They call you.','Whom do they call?','you']],true)}`],
+  ['Los pronombres',`${tb(['Singular','English','Plural','English'],[['me','me','nos','us'],['te','you','os','you all (Spain)'],['lo','him, it, you (formal, m.)','los','them, you all (m.)'],['la','her, it, you (formal, f.)','las','them, you all (f.)']],true)}
+   ${xs(['Vemos a tu mejor amiga. → La vemos.','We see your best friend. → We see her.'],['¿Me vas a llamar mañana? —Sí, te voy a llamar.','Are you going to call me tomorrow? —Yes, I’m going to call you.'])}`],
+  ['Posición',`<h3>1. Before a conjugated verb</h3>${x('Compro el cupón. → Lo compro.','I buy the coupon. → I buy it.')}
+   <h3>2. Attached to an infinitive</h3>${x('Quiero leer la carta. → Quiero leerla.','I want to read it.')}
+   <h3>3. Attached to a gerund, or before estar</h3>${x('Estoy leyéndola. = La estoy leyendo.','I am reading it.')}
+   ${note('Acento:','when you attach a pronoun to a gerund, add an accent: cant<b>á</b>ndola, ley<b>é</b>ndola.')}`],
+  qc([['Juana explica la tarea. →','Juana la explica.'],['Nosotros llamamos a nuestros hermanos. →','Nosotros los llamamos.'],['Quiero leer la carta. →','Quiero leerla. / La quiero leer.'],['—¿Quién tiene mi lápiz? —___ tiene Tina.','Lo'],['Estoy leyendo el libro. →','Estoy leyéndolo. / Lo estoy leyendo.']])
+ ]},
+ {id:'indirecto',es:'Complemento indirecto',en:'Indirect object pronouns',pages:[
+  ['¿Qué es?',`<p class="lead">Direct object: <b>what / whom</b> is being (verb)? Indirect object: <b>to whom / for whom</b>?</p>
+   ${xs(['Javier escribe una carta.','Javier writes a letter. (direct object: una carta)'],['Javier le manda una carta a Consuelo.','Javier sends a letter to Consuelo. (indirect object: Consuelo)'])}`],
+  ['Los pronombres',`${tb(['Singular','English','Plural','English'],[['me','(to / for) me','nos','(to / for) us'],['te','(to / for) you','os','(to / for) you all'],['le','(to / for) him, her, you (formal)','les','(to / for) them, you all']],true)}
+   <p>Placement is the same as with direct objects:</p>
+   ${xs(['Nos escribes una carta.','You write us a letter.'],['Te voy a escribir una carta. = Voy a escribirte una carta.','I am going to write you a letter.'],['Te estoy escribiendo. = Estoy escribiéndote.','I am writing to you.'])}`],
+  ['Siempre el pronombre',`<p class="lead">Always include the indirect object pronoun, even when the person is named. You may drop the named person, never the pronoun.</p>
+   ${xs(['Nos escribes. ✓','You write to us.'],['Nos escribes a nosotros. ✓','You write to us.'],['Escribes a nosotros. ✗','Missing the pronoun.'])}`],
+  qc([['___ di un regalo a mi novia.','Le'],['¿___ explicaste todo a Miguel y Elena?','Les'],['___ va a devolver el profesor las tareas a nosotros hoy.','Nos'],['¿___ mandaron la carta a usted, don Fernando?','Le'],['—¿Me vas a escribir? —Por supuesto ___ voy a escribir.','te']])
+ ]},
+ {id:'gustar',es:'Gustar',en:'To like (to be pleasing)',pages:[
+  ['Cómo funciona',`<p class="lead">You only need two forms: <b>gusta</b> and <b>gustan</b>. The thing liked is the subject: singular → gusta, plural → gustan.</p>
+   ${xs(['Me gusta el vino.','Wine is pleasing to me. (I like wine.)'],['Me gustan las clases.','The classes are pleasing to me.'])}`],
+  ['A mí, a ti…',`<p class="lead">An indirect object pronoun (<b>me, te, le, nos, os, les</b>) always goes right before gusta / gustan.</p>
+   <p>To add emphasis, or to make <b>le / les</b> clear, add <b>a + mí, ti, él, ella, usted, nosotros, vosotros, ellos, ellas, ustedes</b> or <b>a + name</b>.</p>
+   ${xs(['A mí me gustan las clases.','The classes are pleasing to me.'],['A Juan y a ti os gusta el vino.','Wine is pleasing to Juan and you.'],['A usted le gustan los libros.','Books are pleasing to you.'])}
+   ${note('No confundas:','direct object lo / la / los / las ≠ indirect object le / les.')}`],
+  ['Con infinitivos',`<p class="lead">With infinitives, always use <b>gusta</b>, even with several.</p>
+   ${xs(['Nos gusta comer hamburguesas.','We like to eat hamburgers.'],['Os gusta comer, beber y mirar la tele.','You all like to eat, drink and watch TV.'])}`],
+  qc([['Ned, ¿te ___ los espaguetis?','gustan'],['A mí no me ___ el jamón.','gusta'],['A Mark ___ ___ mucho los vinos de mesa.','le gustan'],['Nos ___ comer y beber.','gusta'],['A ellos ___ gusta la langosta.','les']])
+ ]},
+ {id:'dobles',es:'Dos pronombres',en:'Double object pronouns',pages:[
+  ['El orden: RID',`<p class="lead">Order: <b>R</b>eflexive, <b>I</b>ndirect, <b>D</b>irect. Only two at a time.</p>
+   ${x('Mi madre me da el dinero. → Mi madre me lo da.','My mother gives me the money. → My mother gives it to me.')}`],
+  ['Le / les → se',`<p class="lead"><b>le</b> and <b>les</b> become <b>se</b> before lo, la, los, las (to avoid two L sounds).</p>
+   ${x('Mis padres le dan el dinero a mi hermana. → Mis padres se lo dan.','My parents give my sister the money. → They give it to her.')}`],
+  ['Posición y acentos',`<p class="lead">The two pronouns stay together: both before the conjugated verb, or both attached. Never split them.</p>
+   ${xs(['Mi madre se lo va a dar. = Mi madre va a dárselo.','My mother is going to give it to her.'],['Mis padres se lo están dando. = Mis padres están dándoselo.','My parents are giving it to her.'])}
+   ${note('Acento:','two pronouns on an infinitive need an accent too: d<b>á</b>rselo.')}`],
+  ['Lo para una idea',`<p class="lead">When the direct object is a whole idea (often <b>que…</b> after decir or contar), replace it with <b>lo</b>.</p>
+   ${xs(['Jaime le dice a Traimaqueo que el vino chileno es muy bueno. → Jaime se lo dice.','Jaime tells Traimaqueo that Chilean wine is very good.'],['Jaime me dijo que el vino chileno es muy bueno. → Jaime me lo dijo.','Jaime told me that.'],['Yo te digo que es bueno beber vino tinto de vez en cuando. → Yo te lo digo.','I’m telling you that.'])}`],
+  qc([['Le envié los paquetes a Ana. →','Se los envié.'],['Nos enseña el cuaderno. →','Nos lo enseña.'],['El profesor le está explicando el ejercicio al alumno. →','Se lo está explicando. / Está explicándoselo.'],['Les debes escribir las cartas a tus amigos. →','Se las debes escribir. / Debes escribírselas.'],['Me vendió el automóvil. →','Me lo vendió.']])
+ ]}
+]},
+{id:'u-comparar',es:'Comparar y negar',en:'Comparisons, indefinite and negative words',topics:[
+ {id:'comparaciones',es:'Comparaciones',en:'Equality and inequality',pages:[
+  ['Más / menos … que',`<p class="lead"><b>más / menos + adjective, adverb or noun + que</b> = more / less … than</p>
+   ${xs(['Eres más inteligente que yo.','You are more intelligent than I am.'],['Tienes menos amigos que ella.','You have fewer friends than she does.'])}
+   ${note('Números:','before a number use <b>de</b>, not que.')}${x('Tengo más de veinte dólares.','I have more than twenty dollars.')}`],
+  ['Mejor y peor',`<p class="lead">bueno → <b>mejor</b> (better) · malo → <b>peor</b> (worse)</p>
+   ${xs(['Tú eres mejor estudiante que tu hermano.','You are a better student than your brother.'],['Tú eres peor estudiante que tu hermano.','You are a worse student than your brother.'])}`],
+  ['Tan … como',`<p class="lead"><b>tan + adjective or adverb + como</b> = as … as</p>${x('Eres tan baja como tu hermana.','You are as short as your sister.')}`],
+  ['Tanto … como',`<p class="lead">With nouns, <b>tanto</b> agrees with the noun: <b>tanto, tanta, tantos, tantas + noun + como</b> = as much / as many … as</p>
+   ${xs(['Ellos tienen tantos enemigos como nosotros.','They have as many enemies as we do.'],['Yo hablo tantas lenguas como tú.','I speak as many languages as you.'],['Ellos tienen tanta tarea como vosotros.','They have as much homework as you.'])}
+   <h3>Tanto como (with verbs)</h3>${x('Mis abuelos no trabajan tanto como mis padres.','My grandparents don’t work as much as my parents.')}`],
+  qc([['Raquel tiene ocho clientes y Arturo tiene ocho clientes. →','Raquel tiene tantos clientes como Arturo.'],['Luis no tiene ___ entusiasmo ___ Miguelino.','tanto / como'],['Tengo más ___ veinte dólares.','de'],['Pedro es ___ estudiante que Rodolfo. (better)','mejor'],['Mi casa es ___ cara ___ la tuya. (equal)','tan / como']])
+ ]},
+ {id:'negativos',es:'Indefinidos y negativos',en:'Something, nothing, always, never…',pages:[
+  ['Las palabras',tb(['Afirmativo','English','Negativo','English'],[['algo','something','nada','nothing'],['alguien','someone','nadie','no one, nobody'],['algún, alguno/a/os/as','some, any','ningún, ninguno/a','no, none, not any'],['siempre','always','nunca, jamás','never'],['también','also, too','tampoco','neither, not either'],['sí','yes','no','no']],true)],
+  ['Alguien y nadie',`<p class="lead">As direct objects, <b>alguien</b> and <b>nadie</b> need the personal a.</p>
+   ${xs(['Conozco a alguien importante.','I know someone important.'],['Tú no conoces a nadie importante.','You don’t know anyone important.'])}`],
+  ['Alguno y ninguno',`<p class="lead">They work as adjectives or pronouns. Before a masculine singular noun they become <b>algún</b> and <b>ningún</b> (with an accent). The plural of ninguno is rarely used.</p>
+   ${xs(['¿Tienes algunos libros? —Sí, tengo algunos.','Do you have some books? —Yes, I have some.'],['¿Tienes algunas camisetas? —No, no tengo ninguna.','Do you have any T-shirts? —No, I don’t have any.'],['algún libro · ningún profesor','some book · no teacher'])}`],
+  ['La doble negación',`<p class="lead">Spanish uses double negatives: <b>no + verb + negative word</b>.</p>
+   ${xs(['No estudio nunca en casa.','I never study at home.'],['No tengo nada.','I don’t have anything.'],['Yo no estudio tampoco.','I don’t study either.'])}
+   <p>If the negative word comes before the verb, drop the <b>no</b>:</p>${xs(['Nunca estudio.','I never study.'],['Tampoco voy.','I’m not going either.'])}`],
+  qc([['—¿Conoces a ___ en esta escuela? —No, no conozco a ___.','alguien / nadie'],['—¿Hay ___ mensaje? —No, no hay ___ mensaje.','algún / ningún'],['—¿Quieres desayunar ___? —No, no quiero desayunar ___.','algo / nada'],['—Yo tomo café en Starbucks. —Yo ___.','también'],['—Yo no tomo café en Starbucks. —Yo ___.','tampoco']])
+ ]}
+]},
+{id:'u-preterito',es:'El pretérito',en:'The preterit (past) tense',topics:[
+ {id:'pret-regular',es:'Pretérito regular',en:'Regular preterit',pages:[
+  ['Uso y terminaciones',`<p class="lead">The preterit describes <b>completed</b> past actions with a clear beginning or end.</p>
+   ${tb(['','-ar','-er / -ir'],P.map((p,i)=>[p,'-'+['é','aste','ó','amos','asteis','aron'][i],'-'+['í','iste','ió','imos','isteis','ieron'][i]]))}
+   ${xs(['Ayer hablé con mi profesora.','Yesterday I talked with my teacher.'],['Comimos en la cafetería.','We ate in the cafeteria.'])}`],
+  ['Sin cambio de raíz',`<p class="lead"><b>-ar</b> and <b>-er</b> stem-changing verbs do <b>not</b> change in the preterit.</p>${cj('pensar',pretReg('pensar'))}
+   ${note('Recuerda:','only -ir stem-changers change in the preterit (see Pretérito con cambio de raíz).')}`],
+  ['Leer, oír, creer',`<p class="lead">These take <b>y</b> in the third person and accents on the other endings.</p>${grid(cj('leer',V.pretReg.leer.f),cj('oír',V.pretReg['oír'].f),cj('creer',V.pretReg.creer.f))}`],
+  ['-car, -gar, -zar',`<p class="lead">Spelling changes in the <b>yo</b> form only, to keep the pronunciation.</p>
+   ${tb(['Terminación','Cambio','Ejemplo'],[['-car','c → qu','buscar → <b>busqué</b>'],['-gar','g → gu','pagar → <b>pagué</b>'],['-zar','z → c','empezar → <b>empecé</b>']])}
+   ${note('Ojo:','these are spelling changes, not stem changes. The other forms are regular: buscaste, buscó…')}`],
+  full('pretReg'),
+  qc([['¿Estudiaste la lección para hoy? →','Sí, la estudié.'],['Yo ___ el libro. (buscar)','busqué'],['Ella ___ el periódico. (leer)','leyó'],['Yo ___ la cuenta. (pagar)','pagué'],['Nosotros ___ en la cafetería. (comer)','comimos']])
+ ]},
+ {id:'pret-irregular',es:'Pretérito irregular',en:'Irregular preterit',pages:[
+  ['Raíces irregulares',`<p class="lead">Irregular stem + special endings. <b>No accents</b> on these endings.</p>
+   ${tb(['Infinitivo','Raíz'],[['andar','anduv-'],['estar','estuv-'],['hacer','hic-'],['poder','pud-'],['poner','pus-'],['querer','quis-'],['saber','sup-'],['tener','tuv-'],['venir','vin-']])}
+   <h3>Endings</h3>${tb(['yo','tú','él','nosotros','vosotros','ellos'],[['-e','-iste','-o','-imos','-isteis','-ieron']])}`],
+  ['Raíces en j',`<p class="lead">After <b>j</b>, the ellos ending is <b>-eron</b> (the i disappears).</p>
+   ${tb(['Infinitivo','Raíz','ellos'],[['decir','dij-','<b>dijeron</b>'],['traer','traj-','<b>trajeron</b>'],['conducir','conduj-','<b>condujeron</b>'],['traducir','traduj-','<b>tradujeron</b>']])}
+   ${note('-cir:','other -cir verbs like conducir (to drive) and traducir (to translate) follow this pattern.')}`],
+  ['Hacer, ir, ser, dar, ver',`<p class="lead"><b>Hacer</b> changes c → z in <i>hizo</i>. <b>Ir</b> and <b>ser</b> are identical. <b>Dar</b> and <b>ver</b> use -er/-ir endings with no accents.</p>
+   ${grid(cj('hacer',V.pretIrr.hacer.f),cj('ir / ser',V.pretIrr['ir / ser'].f),cj('dar',V.pretIrr.dar.f),cj('ver',V.pretIrr.ver.f))}`],
+  ['Cambia el significado',`<p class="lead">Some verbs change meaning slightly in the preterit.</p>
+   ${tb(['Verbo','Presente','Pretérito'],[['querer','to want','tried (and failed)'],['tener','to have','received'],['saber','to know','found out']],true)}
+   ${xs(['Quise llamarte.','I tried to call you.'],['Tuve una carta de mi abuela.','I received a letter from my grandmother.'],['Supe la verdad.','I found out the truth.'])}`],
+  full('pretIrr'),
+  qc([['Llegó aquí a las tres. → (venir)','Vino aquí a las tres.'],['¿Dónde escribisteis las cartas? → (poner)','¿Dónde pusisteis las cartas?'],['Los campesinos vendieron legumbres. → (producir)','Los campesinos produjeron legumbres.'],['No lo vieron. → (hacer)','No lo hicieron.'],['¿Llevaste los libros? → (traer)','¿Trajiste los libros?']])
+ ]},
+ {id:'pret-raiz',es:'Pretérito con cambio de raíz',en:'Stem-changing preterit',pages:[
+  ['La regla',`<p class="lead">Only <b>-ir</b> stem-changing verbs change in the preterit, and only in <b>él</b> and <b>ellos</b>. Every change from e is <b>e → i</b>; from o it is <b>o → u</b>. The endings are regular.</p>
+   ${grid(cj('preferir',pretStem('preferir','e>i'),'e → i'),cj('dormir',pretStem('dormir','o>u'),'o → u'))}`],
+  ['Los verbos',tb(['Infinitivo','él','ellos'],PRETSTEM.map(([v,c])=>{const f=pretStem(v,c);return[v,f[2],f[5]]}))],
+  full('pretStem'),
+  qc([['Mis padres ___ unos calamares. (pedir)','pidieron'],['El camarero nos lo ___. (servir)','sirvió'],['Mis padres ___ mucho. (divertirse)','se divirtieron'],['Mis padres ___ en seguida. (dormirse)','se durmieron'],['Mi madre ___ entradas para el concierto. (conseguir)','consiguió']])
+ ]}
+]}
+];
+
+/* ---------- index ---------- */
+const PG={},ALL=[],UM={};
+U.forEach(u=>{UM[u.id]=u;u.topics.forEach(t=>t.pages.forEach((p,j)=>{const id=t.id+'-'+(j+1);PG[id]={u,t,j};ALL.push(id)}))});
+let seen=new Set();
+try{seen=new Set(JSON.parse(localStorage.getItem('puente-visto')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('puente-visto',JSON.stringify([...seen]))}catch(e){}};
+const ids=u=>u.topics.flatMap(t=>t.pages.map((p,j)=>t.id+'-'+(j+1)));
+const prog=u=>{const a=ids(u),n=a.filter(i=>seen.has(i)).length;return `${n} de ${a.length} páginas vistas<i><b style="width:${Math.round(100*n/a.length)}%"></b></i>`};
+
+/* ---------- views ---------- */
+const bridge=()=>{const n=6,m=20,pw=16,aw=(1000-2*m-(n+1)*pw)/n;let arches='',posts='';
+ for(let i=0;i<n;i++){const x0=m+pw+i*(aw+pw),x1=x0+aw;arches+=`<path d="M${x0} 200V138A${aw/2} 46 0 0 1 ${x1} 138V200Z" fill="#D97757"/><path d="M${x0} 138A${aw/2} 46 0 0 1 ${x1} 138" fill="none" stroke="#f6c2ab" stroke-width="3"/>`}
+ for(let x=m;x<=1000-m;x+=40)posts+=`<rect x="${x}" y="42" width="5" height="26" fill="#24140c"/>`;
+ return `<svg viewBox="0 0 1000 230" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><circle cx="860" cy="70" r="46" fill="#f3b196"/><rect x="${m}" y="40" width="${1000-2*m}" height="5" fill="#24140c"/>${posts}<rect x="0" y="66" width="1000" height="22" rx="3" fill="#24140c"/><rect x="${m}" y="88" width="${1000-2*m}" height="112" fill="#3a2117"/>${arches}<rect x="0" y="66" width="1000" height="4" fill="#f6c2ab" opacity=".6"/><g stroke="#24140c" stroke-width="3" stroke-linecap="round" opacity=".35"><path d="M30 214h120M220 214h200M500 214h150M720 214h240"/><path d="M90 225h140M330 225h120M560 225h220"/></g></svg>`};
+
+const home=()=>`<section class="hero view"><div class="in"><h1>FINAL REVIEW</h1><p class="sub">Un puente: repaso de gramática de <i>Vistas 1</i> a <i>Vistas 2</i> · ${U.length} unidades · ${U.reduce((s,u)=>s+u.topics.length,0)} temas</p></div>${bridge()}</section>
+ <section class="band"><div class="wrap"><h2 class="h2">Elige una unidad</h2><div class="units">${U.map(u=>`<a class="unit" href="#${u.id}"><h3>${u.es}</h3><p class="en">${u.en}</p><ul>${u.topics.map(t=>`<li>${t.es}</li>`).join('')}</ul><p class="prog">${prog(u)}</p></a>`).join('')}</div></div></section>`;
+
+const unit=u=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>${u.es}</h1><p class="sub">${u.en}</p></div></section>
+ <section class="band"><div class="wrap topics">${u.topics.map(t=>`<article class="topic"><h2>${t.es}</h2><p class="en">${t.en}</p><div class="chips">${t.pages.map((p,j)=>{const id=t.id+'-'+(j+1);return `<a class="chip${seen.has(id)?' done':''}" href="#${id}">${p[0]}</a>`}).join('')}</div></article>`).join('')}</div></section>`;
+
+const page=id=>{const{u,t,j}=PG[id],k=ALL.indexOf(id),pv=ALL[k-1],nx=ALL[k+1];
+ const lab=(o,dir)=>{if(!o)return'';const q=PG[o];const same=q.t===t;return `<a class="${dir}" href="#${o}"><small>${dir==='nx'?(same?'Siguiente':'Siguiente tema'):(same?'Anterior':'Tema anterior')}</small>${same?q.t.pages[q.j][0]:q.t.es}</a>`};
+ return `<div class="view"><section class="ph"><div class="wrap"><p class="crumb"><a href="#inicio">Inicio</a> › <a href="#${u.id}">${u.es}</a></p><h1>${t.es}</h1><p class="en">${t.en}</p>
+ <nav class="subs" aria-label="Subtemas">${t.pages.map((p,i)=>{const s=t.id+'-'+(i+1);return `<a class="chip${seen.has(s)?' done':''}" href="#${s}"${s===id?' aria-current="page"':''}>${p[0]}</a>`}).join('')}</nav></div></section>
+ <article class="page"><div class="wrap"><h2>${t.pages[j][0]}</h2>${t.pages[j][1]}</div></article>
+ <nav class="pn wrap" aria-label="Páginas">${lab(pv,'pv')}${lab(nx,'nx')}</nav></div>`};
+
+const app=document.getElementById('app'),tabs=document.getElementById('tabs');
+const render=()=>{const h=decodeURIComponent(location.hash.slice(1));let cur=null,html;
+ if(PG[h]){seen.add(h);save();cur=PG[h].u.id;html=page(h)}else if(UM[h]){cur=h;html=unit(UM[h])}else html=home();
+ tabs.innerHTML=U.map(u=>`<a class="tab" href="#${u.id}" aria-current="${u.id===cur}">${u.es}</a>`).join('');
+ app.innerHTML=html;window.scrollTo(0,0);
+ const a=tabs.querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+ const s=app.querySelector('.subs [aria-current=page]');if(s)s.scrollIntoView({block:'nearest',inline:'center'});
+ document.title=PG[h]?PG[h].t.es+' · FINAL REVIEW':UM[h]?UM[h].es+' · FINAL REVIEW':'FINAL REVIEW'};
+document.addEventListener('click',e=>{const b=e.target.closest('.pick button');if(!b)return;const pk=b.closest('.pick');pk.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));const d=V[pk.dataset.set][b.dataset.v];pk.querySelector('.pane').innerHTML=cj(b.dataset.v,d.f,d.n)});
+document.addEventListener('keydown',e=>{const h=location.hash.slice(1);if(!PG[h]||e.altKey||e.metaKey||e.ctrlKey)return;const k=ALL.indexOf(h);if(e.key==='ArrowRight'&&ALL[k+1])location.hash=ALL[k+1];if(e.key==='ArrowLeft'&&ALL[k-1])location.hash=ALL[k-1]});
+addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
