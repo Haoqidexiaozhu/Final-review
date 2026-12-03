@@ -109,9 +109,33 @@ table{border-collapse:collapse;width:100%}
 .qc details[open] summary::after{content:"Ocultar"}
 .qc details p{margin:0;padding:0 16px 14px;color:var(--link);font-weight:500}
 .pick .chips{margin:6px 0 10px}
-.pick button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.pick button:hover{border-color:var(--or)}
-.pick button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cta{display:inline-flex;align-items:center;gap:4px;min-height:48px;margin-top:18px;padding:0 20px;border-radius:999px;background:var(--on);color:#fff6f1;text-decoration:none;font-weight:500}
+.cta .tr{opacity:.8}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.vbar{background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+@media(min-width:700px){.vbar{position:sticky;top:61px;z-index:4}}
+.vbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#vq{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);flex:1 1 260px;max-width:420px}
+#vq:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.vf{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.vf button{flex:none}
+.vn{margin:0;color:var(--mut);font-size:14px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.vc{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.vc[hidden],.vempty[hidden]{display:none}
+.vc h3{margin:0;font-size:22px;line-height:1.2}
+.vd{margin:4px 0 8px;color:var(--mut);font-size:13px}
+.vt th{font-weight:400;color:var(--mut);font-size:13px;text-align:start;padding:6px 8px 6px 0;vertical-align:baseline;border-bottom:1px solid var(--line)}
+.vt thead th{font-weight:500;color:var(--ink);font-size:14px;border-bottom:2px solid var(--line)}
+.vt thead .tr{display:block;font-size:12px;color:var(--mut)}
+.vt td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);font-size:16px;vertical-align:baseline}
+.vt tbody tr:last-child>*{border-bottom:0}
+.vt b{color:var(--link)}
+.vempty{color:var(--mut)}
+.pick button,.vf button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vf button:hover,.pick button:hover{border-color:var(--or)}
+.vf button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on)}
 .pn{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:0 max(5vw,16px) 48px}
 .pn a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 18px;border-radius:14px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);max-width:100%}
 .pn a:hover{border-color:var(--or)}
@@ -201,7 +225,31 @@ V.pretIrr={andar:{f:pi('anduv')},estar:{f:pi('estuv')},hacer:{f:['hice','hiciste
 V.pretStem={};PRETSTEM.forEach(([v,c])=>V.pretStem[v]={f:pretStem(v,c),n:c.replace('>',' → ')});
 
 const pick=set=>{const k=Object.keys(V[set]);const d=V[set][k[0]];return `<div class="pick" data-set="${set}"><div class="chips">${k.map((v,i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div><div class="pane">${cj(k[0],d.f,d.n)}</div></div>`};
-const full=set=>['Tablas completas',`<p class="lead">Tap a verb to see its full conjugation. Changed forms are in colour.</p>${pick(set)}`];
+const full=set=>['Tablas completas',`<p class="lead">Tap a verb to see its full conjugation. Changed forms are in colour.</p>${pick(set)}<p><a class="more" href="#conjugaciones">Todas las conjugaciones en una página<span class="tr"> / (All conjugations on one page)</span> →</a></p>`];
+
+
+/* ---------- all conjugations ---------- */
+const PT=['é','aste','ó','amos','asteis','aron'],PE=['í','iste','ió','imos','isteis','ieron'];
+const base=inf=>{const{stem,v}=sp(inf);return{stem,v,t:v.slice(-2).replace('í','i')}};
+const regPres=inf=>{const{stem,t}=base(inf);return END[t].map(e=>stem+e)};
+const regPret=inf=>{const{stem,t}=base(inf);return(t==='ar'?PT:PE).map(e=>stem+e)};
+const swap6=(f,stem,c,idx)=>{const[a,b]=c.split('>');const ns=swap(stem,a,b);return f.map((x,i)=>idx.includes(i)?ns+x.slice(stem.length):x)};
+const presOf=(inf,sp6)=>{const r=regPres(inf),{stem}=base(inf);if(sp6==='reg')return r;if(Array.isArray(sp6))return sp6;const f=swap6(r,stem,sp6.c||sp6,[0,1,2,5]);if(sp6.yo)f[0]=sp6.yo;return f};
+const pretOf=(inf,sp6)=>{const r=regPret(inf),{stem,t,v}=base(inf);if(sp6==='reg'){const f=r.slice();if(t==='ar'){const y={car:'qué',gar:'gué',zar:'cé'}[v.slice(-3)];if(y)f[0]=v.slice(0,-3)+y}return f}if(Array.isArray(sp6))return sp6;return swap6(r,stem,sp6,[2,5])};
+const mark=(f,r,rf)=>f.map((x,i)=>(rf?RP[i]+' ':'')+(x===r[i]?x:'<b>'+x+'</b>'));
+const YP=['leer','creer','oír'];
+const dsc=(s6,pret,inf)=>{if(s6==='reg')return pret&&/(car|gar|zar)$/.test(sp(inf).v)?'regular (spelling change in yo)':'regular';if(Array.isArray(s6))return pret&&YP.includes(inf)?'i → y in él / ellos':'irregular';const c=(s6.c||s6).replace('>',' → ');return s6.yo?c+' (yo: '+s6.yo+')':c};
+const VB=[
+['abrir','to open','reg','reg','reg'],['acordarse','to remember','o>ue','reg','raiz'],['acostarse','to go to bed','o>ue','reg','raiz'],['almorzar','to eat lunch','o>ue','reg','raiz'],['andar','to walk','reg',pi('anduv'),'irr'],['aparcar','to park','reg','reg','reg'],['aprender','to learn','reg','reg','reg'],['bañarse','to bathe','reg','reg','reg'],['buscar','to look for','reg','reg','reg'],['cargar','to load, to carry','reg','reg','reg'],['cerrar','to close','e>ie','reg','raiz'],['comenzar','to begin','e>ie','reg','raiz'],['comer','to eat','reg','reg','reg'],['conducir','to drive',['conduzco','conduces','conduce','conducimos','conducís','conducen'],pi('conduj',1),'irr'],['conocer','to know (people, places)',PI.conocer,'reg','irr'],['conseguir','to get, to obtain',{c:'e>i',yo:'consigo'},'e>i','raiz'],['contar','to tell, to count','o>ue','reg','raiz'],['costar','to cost','o>ue','reg','raiz'],['creer','to believe','reg',['creí','creíste','creyó','creímos','creísteis','creyeron'],'reg'],['dar','to give',PI.dar,['di','diste','dio','dimos','disteis','dieron'],'irr'],['decir','to say, to tell',PI.decir,pi('dij',1),'irr raiz'],['despertarse','to wake up','e>ie','reg','raiz'],['desvestir','to undress','e>i','e>i','raiz'],['divertirse','to have fun','e>ie','e>i','raiz'],['dormir','to sleep','o>ue','o>u','raiz'],['dormirse','to fall asleep','o>ue','o>u','raiz'],['empezar','to begin','e>ie','reg','raiz'],['encontrar','to find','o>ue','reg','raiz'],['entender','to understand','e>ie','reg','raiz'],['escribir','to write','reg','reg','reg'],['estar','to be (location, feelings)',PI.estar,pi('estuv'),'irr'],['hablar','to speak','reg','reg','reg'],['hacer','to do, to make',PI.hacer,['hice','hiciste','hizo','hicimos','hicisteis','hicieron'],'irr'],['ir','to go',PI.ir,['fui','fuiste','fue','fuimos','fuisteis','fueron'],'irr'],['jugar','to play (a sport)','u>ue','reg','raiz'],['leer','to read','reg',['leí','leíste','leyó','leímos','leísteis','leyeron'],'reg'],['levantarse','to get up','reg','reg','reg'],['mentir','to lie','e>ie','e>i','raiz'],['morir','to die','o>ue','o>u','raiz'],['oír','to hear',PI['oír'],['oí','oíste','oyó','oímos','oísteis','oyeron'],'irr'],['pagar','to pay','reg','reg','reg'],['pedir','to ask for','e>i','e>i','raiz'],['pensar','to think','e>ie','reg','raiz'],['perder','to lose','e>ie','reg','raiz'],['poder','to be able to, can','o>ue',pi('pud'),'irr raiz'],['poner','to put',PI.poner,pi('pus'),'irr'],['ponerse','to put on (clothes)',PI.poner,pi('pus'),'irr'],['preferir','to prefer','e>ie','e>i','raiz'],['probar','to try (food)','o>ue','reg','raiz'],['probarse','to try on (clothes)','o>ue','reg','raiz'],['querer','to want','e>ie',pi('quis'),'irr raiz'],['recibir','to receive','reg','reg','reg'],['recordar','to remember','o>ue','reg','raiz'],['repetir','to repeat','e>i','e>i','raiz'],['saber','to know (facts, how to)',PI.saber,pi('sup'),'irr'],['salir','to leave, to go out',PI.salir,'reg','irr'],['seguir','to follow',{c:'e>i',yo:'sigo'},'e>i','raiz'],['sentarse','to sit down','e>ie','reg','raiz'],['sentirse','to feel','e>ie','e>i','raiz'],['ser','to be (traits, origin, time)',PI.ser,['fui','fuiste','fue','fuimos','fuisteis','fueron'],'irr'],['servir','to serve','e>i','e>i','raiz'],['tener','to have',PI.tener,pi('tuv'),'irr'],['traducir','to translate',['traduzco','traduces','traduce','traducimos','traducís','traducen'],pi('traduj',1),'irr'],['traer','to bring',PI.traer,pi('traj',1),'irr'],['venir','to come',PI.venir,pi('vin'),'irr'],['ver','to see',PI.ver,['vi','viste','vio','vimos','visteis','vieron'],'irr'],['vestirse','to get dressed','e>i','e>i','raiz'],['vivir','to live','reg','reg','reg'],['volver','to return','o>ue','reg','raiz']
+].sort((a,b)=>a[0].localeCompare(b[0],'es'));
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const P2=['yo','tú','él, ella, Ud.','nosotros','vosotros','ellos, Uds.'];
+const vcard=([inf,en,ps,pt,tg])=>{const rf=inf.endsWith('se');const a=mark(presOf(inf,ps),regPres(inf),rf),b=mark(pretOf(inf,pt),regPret(inf),rf);return `<article class="vc" data-t="${tg}${rf?' refl':''}" data-k="${norm(inf+' '+en)}"><h3>${inf}<span class="tr"> / (${en})</span></h3><p class="vd">Present: ${dsc(ps,0,inf)} · Preterit: ${dsc(pt,1,inf)}</p><table class="vt"><thead><tr><th></th><th>Presente<span class="tr">(present)</span></th><th>Pretérito<span class="tr">(past)</span></th></tr></thead><tbody>${P2.map((q,i)=>`<tr><th>${q}</th><td>${a[i]}</td><td>${b[i]}</td></tr>`).join('')}</tbody></table></article>`};
+const VF=[['all','Todos','All'],['reg','Regulares','Regular'],['irr','Irregulares','Irregular'],['raiz','Cambio de raíz','Stem-changing'],['refl','Reflexivos','Reflexive']];
+const conjView=()=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>Todas las conjugaciones<span class="tr"> / (All conjugations)</span></h1><p class="sub">Presente y pretérito de ${VB.length} verbos, de la A a la Z / (Present and past of ${VB.length} verbs, A to Z). Forms that break the regular pattern are in colour.</p></div></section>
+ <section class="vbar"><div class="wrap"><label for="vq" class="sr">Buscar verbo</label><input id="vq" type="search" placeholder="Buscar / (Search): dormir, to sleep…" autocomplete="off" spellcheck="false"><div class="vf" role="group" aria-label="Filtro">${VF.map(([k,e,n],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${e}<span class="tr"> / (${n})</span></button>`).join('')}</div><p class="vn" id="vn" aria-live="polite">${VB.length} verbos</p></div></section>
+ <section class="band"><div class="wrap"><div class="vgrid">${VB.map(vcard).join('')}</div><p class="vempty" id="vempty" hidden>No hay verbos con ese nombre / (No verbs match).</p></div></section>`;
+const vfilter=()=>{const q=norm(document.getElementById('vq').value).trim();const f=document.querySelector('.vf [aria-pressed=true]').dataset.f;let n=0;document.querySelectorAll('.vc').forEach(c=>{const ok=(f==='all'||c.dataset.t.split(' ').includes(f))&&(!q||c.dataset.k.includes(q));c.hidden=!ok;if(ok)n++});document.getElementById('vn').textContent=n+' verbos';document.getElementById('vempty').hidden=n>0};
 
 /* ---------- content ---------- */
 const TR={'Las terminaciones':'Endings','Vocabulario -ar':'-ar vocabulary','Vocabulario -er / -ir':'-er / -ir vocabulary','Repaso rápido':'Quick review','La idea':'The idea','Expresiones con infinitivo':'Expressions with the infinitive','El verbo ir':'The verb “to go”','El futuro próximo':'The near future','Irregular en yo':'Irregular in the yo form','Más cambios':'More changes','Tablas completas':'Full tables','La regla':'The rule','E → IE':'e changes to ie','O → UE':'o changes to ue','E → I':'e changes to i','Posición del pronombre':'Position of the pronoun','Ropa y cuerpo':'Clothing and body','Vocabulario':'Vocabulary','La estructura':'The structure','Formar el gerundio':'Forming the -ing form','Gerundios especiales':'Special -ing forms','¡Cuidado!':'Watch out!','Género y número':'Gender and number','Formas cortas':'Short forms','Posición':'Position','Bueno vs. bien':'Good vs. well','Las formas':'The forms','Las reglas':'The rules','Su y “de él”':'Su and “de él” (his, hers)','La a personal':'The personal a','Excepciones':'Exceptions','Al y del':'Al and del (contractions)','La posesión con de':'Possession with de','Adjetivos':'Adjectives','Pronombres':'Pronouns','Formas neutras':'Neuter forms','Usos de ser':'Uses of ser','Usos de estar':'Uses of estar','Cambia el significado':'The meaning changes','Saber':'To know (facts, how to)','Conocer':'To know (people, places)','¿Cuál uso?':'Which one do I use?','¿Qué es?':'What is it?','Los pronombres':'The pronouns','Siempre el pronombre':'Always use the pronoun','Cómo funciona':'How it works','A mí, a ti…':'To me, to you…','Con infinitivos':'With infinitives','El orden: RID':'The order: RID','Le / les → se':'Le / les become se','Posición y acentos':'Position and accents','Lo para una idea':'Lo for a whole idea','Más / menos … que':'More / less … than','Mejor y peor':'Better and worse','Tan … como':'As … as','Tanto … como':'As much / as many … as','Las palabras':'The words','Alguien y nadie':'Someone and no one','Alguno y ninguno':'Some and none','La doble negación':'The double negative','Uso y terminaciones':'Use and endings','Sin cambio de raíz':'No stem change','Leer, oír, creer':'To read, to hear, to believe','-car, -gar, -zar':'Verbs ending in -car, -gar, -zar','Raíces irregulares':'Irregular stems','Raíces en j':'Stems ending in j','Hacer, ir, ser, dar, ver':'To do, to go, to be, to give, to see','Los verbos':'The verbs'};
@@ -478,7 +526,7 @@ const bridge=()=>{const n=6,m=20,pw=16,aw=(1000-2*m-(n+1)*pw)/n;let arches='',po
  for(let x=m;x<=1000-m;x+=40)posts+=`<rect x="${x}" y="42" width="5" height="26" fill="#24140c"/>`;
  return `<svg viewBox="0 0 1000 230" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><circle cx="860" cy="70" r="46" fill="#f3b196"/><rect x="${m}" y="40" width="${1000-2*m}" height="5" fill="#24140c"/>${posts}<rect x="0" y="66" width="1000" height="22" rx="3" fill="#24140c"/><rect x="${m}" y="88" width="${1000-2*m}" height="112" fill="#3a2117"/>${arches}<rect x="0" y="66" width="1000" height="4" fill="#f6c2ab" opacity=".6"/><g stroke="#24140c" stroke-width="3" stroke-linecap="round" opacity=".35"><path d="M30 214h120M220 214h200M500 214h150M720 214h240"/><path d="M90 225h140M330 225h120M560 225h220"/></g></svg>`};
 
-const home=()=>`<section class="hero view"><div class="in"><h1>FINAL REVIEW</h1><p class="sub">Un puente: repaso de gramática de <i>Vistas 1</i> a <i>Vistas 2</i> · ${U.length} unidades · ${U.reduce((s,u)=>s+u.topics.length,0)} temas</p></div>${bridge()}</section>
+const home=()=>`<section class="hero view"><div class="in"><h1>FINAL REVIEW</h1><p class="sub">Un puente: repaso de gramática de <i>Vistas 1</i> a <i>Vistas 2</i> · ${U.length} unidades · ${U.reduce((s,u)=>s+u.topics.length,0)} temas</p><a class="cta" href="#conjugaciones">Todas las conjugaciones<span class="tr"> / (All conjugations)</span> →</a></div>${bridge()}</section>
  <section class="band"><div class="wrap"><h2 class="h2">Elige una unidad</h2><div class="units">${U.map(u=>`<a class="unit" href="#${u.id}"><h3>${u.es}</h3><p class="en">${u.en}</p><ul>${u.topics.map(t=>`<li>${t.es}</li>`).join('')}</ul><p class="prog">${prog(u)}</p></a>`).join('')}</div></div></section>`;
 
 const unit=u=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>${u.es}</h1><p class="sub">${u.en}</p></div></section>
@@ -493,14 +541,15 @@ const page=id=>{const{u,t,j}=PG[id],k=ALL.indexOf(id),pv=ALL[k-1],nx=ALL[k+1];
 
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
 const render=()=>{const h=decodeURIComponent(location.hash.slice(1));let cur=null,html;
- if(PG[h]){seen.add(h);save();cur=PG[h].u.id;html=page(h)}else if(UM[h]){cur=h;html=unit(UM[h])}else html=home();
- tabs.innerHTML=U.map(u=>`<a class="tab" href="#${u.id}" aria-current="${u.id===cur}">${u.es}</a>`).join('');
+ if(PG[h]){seen.add(h);save();cur=PG[h].u.id;html=page(h)}else if(UM[h]){cur=h;html=unit(UM[h])}else if(h==='conjugaciones'){cur=h;html=conjView()}else html=home();
+ tabs.innerHTML=U.map(u=>`<a class="tab" href="#${u.id}" aria-current="${u.id===cur}">${u.es}</a>`).join('')+`<a class="tab" href="#conjugaciones" aria-current="${cur==='conjugaciones'}">Conjugaciones</a>`;
  app.innerHTML=html;window.scrollTo(0,0);
  const a=tabs.querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
  const s=app.querySelector('.subs [aria-current=page]');if(s)s.scrollIntoView({block:'nearest',inline:'center'});
- document.title=PG[h]?PG[h].t.es+' · FINAL REVIEW':UM[h]?UM[h].es+' · FINAL REVIEW':'FINAL REVIEW'};
-document.addEventListener('click',e=>{const b=e.target.closest('.pick button');if(!b)return;const pk=b.closest('.pick');pk.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));const d=V[pk.dataset.set][b.dataset.v];pk.querySelector('.pane').innerHTML=cj(b.dataset.v,d.f,d.n)});
+ document.title=PG[h]?PG[h].t.es+' · FINAL REVIEW':UM[h]?UM[h].es+' · FINAL REVIEW':h==='conjugaciones'?'Conjugaciones · FINAL REVIEW':'FINAL REVIEW'};
+document.addEventListener('click',e=>{const fb=e.target.closest('.vf button');if(fb){document.querySelectorAll('.vf button').forEach(o=>o.setAttribute('aria-pressed',String(o===fb)));vfilter();return}const b=e.target.closest('.pick button');if(!b)return;const pk=b.closest('.pick');pk.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));const d=V[pk.dataset.set][b.dataset.v];pk.querySelector('.pane').innerHTML=cj(b.dataset.v,d.f,d.n)});
 document.addEventListener('keydown',e=>{const h=location.hash.slice(1);if(!PG[h]||e.altKey||e.metaKey||e.ctrlKey)return;const k=ALL.indexOf(h);if(e.key==='ArrowRight'&&ALL[k+1])location.hash=ALL[k+1];if(e.key==='ArrowLeft'&&ALL[k-1])location.hash=ALL[k-1]});
+document.addEventListener('input',e=>{if(e.target.id==='vq')vfilter()});
 addEventListener('hashchange',render);
 render();
 }
