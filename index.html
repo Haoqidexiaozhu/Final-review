@@ -57,6 +57,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;border:1.5px solid transparent}
 .chip:hover{border-color:var(--or)}
+.tr{font-weight:400;opacity:.78}
+.page h2 .tr{font-size:.62em}
 .chip.done::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
 .chip[aria-current=page]{background:var(--or);color:var(--on)}
 .chip[aria-current=page]::before{background:var(--on)}
@@ -202,6 +204,9 @@ const pick=set=>{const k=Object.keys(V[set]);const d=V[set][k[0]];return `<div c
 const full=set=>['Tablas completas',`<p class="lead">Tap a verb to see its full conjugation. Changed forms are in colour.</p>${pick(set)}`];
 
 /* ---------- content ---------- */
+const TR={'Las terminaciones':'Endings','Vocabulario -ar':'-ar vocabulary','Vocabulario -er / -ir':'-er / -ir vocabulary','Repaso rápido':'Quick review','La idea':'The idea','Expresiones con infinitivo':'Expressions with the infinitive','El verbo ir':'The verb “to go”','El futuro próximo':'The near future','Irregular en yo':'Irregular in the yo form','Más cambios':'More changes','Tablas completas':'Full tables','La regla':'The rule','E → IE':'e changes to ie','O → UE':'o changes to ue','E → I':'e changes to i','Posición del pronombre':'Position of the pronoun','Ropa y cuerpo':'Clothing and body','Vocabulario':'Vocabulary','La estructura':'The structure','Formar el gerundio':'Forming the -ing form','Gerundios especiales':'Special -ing forms','¡Cuidado!':'Watch out!','Género y número':'Gender and number','Formas cortas':'Short forms','Posición':'Position','Bueno vs. bien':'Good vs. well','Las formas':'The forms','Las reglas':'The rules','Su y “de él”':'Su and “de él” (his, hers)','La a personal':'The personal a','Excepciones':'Exceptions','Al y del':'Al and del (contractions)','La posesión con de':'Possession with de','Adjetivos':'Adjectives','Pronombres':'Pronouns','Formas neutras':'Neuter forms','Usos de ser':'Uses of ser','Usos de estar':'Uses of estar','Cambia el significado':'The meaning changes','Saber':'To know (facts, how to)','Conocer':'To know (people, places)','¿Cuál uso?':'Which one do I use?','¿Qué es?':'What is it?','Los pronombres':'The pronouns','Siempre el pronombre':'Always use the pronoun','Cómo funciona':'How it works','A mí, a ti…':'To me, to you…','Con infinitivos':'With infinitives','El orden: RID':'The order: RID','Le / les → se':'Le / les become se','Posición y acentos':'Position and accents','Lo para una idea':'Lo for a whole idea','Más / menos … que':'More / less … than','Mejor y peor':'Better and worse','Tan … como':'As … as','Tanto … como':'As much / as many … as','Las palabras':'The words','Alguien y nadie':'Someone and no one','Alguno y ninguno':'Some and none','La doble negación':'The double negative','Uso y terminaciones':'Use and endings','Sin cambio de raíz':'No stem change','Leer, oír, creer':'To read, to hear, to believe','-car, -gar, -zar':'Verbs ending in -car, -gar, -zar','Raíces irregulares':'Irregular stems','Raíces en j':'Stems ending in j','Hacer, ir, ser, dar, ver':'To do, to go, to be, to give, to see','Los verbos':'The verbs'};
+const lb=t=>TR[t]?`${t}<span class="tr"> / (${TR[t]})</span>`:t;
+
 const U=[
 {id:'u-presente',es:'El presente',en:'The present tense',topics:[
  {id:'regulares',es:'Verbos regulares',en:'Regular -ar, -er, -ir verbs',pages:[
@@ -477,13 +482,13 @@ const home=()=>`<section class="hero view"><div class="in"><h1>FINAL REVIEW</h1>
  <section class="band"><div class="wrap"><h2 class="h2">Elige una unidad</h2><div class="units">${U.map(u=>`<a class="unit" href="#${u.id}"><h3>${u.es}</h3><p class="en">${u.en}</p><ul>${u.topics.map(t=>`<li>${t.es}</li>`).join('')}</ul><p class="prog">${prog(u)}</p></a>`).join('')}</div></div></section>`;
 
 const unit=u=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>${u.es}</h1><p class="sub">${u.en}</p></div></section>
- <section class="band"><div class="wrap topics">${u.topics.map(t=>`<article class="topic"><h2>${t.es}</h2><p class="en">${t.en}</p><div class="chips">${t.pages.map((p,j)=>{const id=t.id+'-'+(j+1);return `<a class="chip${seen.has(id)?' done':''}" href="#${id}">${p[0]}</a>`}).join('')}</div></article>`).join('')}</div></section>`;
+ <section class="band"><div class="wrap topics">${u.topics.map(t=>`<article class="topic"><h2>${t.es}</h2><p class="en">${t.en}</p><div class="chips">${t.pages.map((p,j)=>{const id=t.id+'-'+(j+1);return `<a class="chip${seen.has(id)?' done':''}" href="#${id}">${lb(p[0])}</a>`}).join('')}</div></article>`).join('')}</div></section>`;
 
 const page=id=>{const{u,t,j}=PG[id],k=ALL.indexOf(id),pv=ALL[k-1],nx=ALL[k+1];
- const lab=(o,dir)=>{if(!o)return'';const q=PG[o];const same=q.t===t;return `<a class="${dir}" href="#${o}"><small>${dir==='nx'?(same?'Siguiente':'Siguiente tema'):(same?'Anterior':'Tema anterior')}</small>${same?q.t.pages[q.j][0]:q.t.es}</a>`};
+ const lab=(o,dir)=>{if(!o)return'';const q=PG[o];const same=q.t===t;return `<a class="${dir}" href="#${o}"><small>${dir==='nx'?(same?'Siguiente':'Siguiente tema'):(same?'Anterior':'Tema anterior')}</small>${same?lb(q.t.pages[q.j][0]):q.t.es}</a>`};
  return `<div class="view"><section class="ph"><div class="wrap"><p class="crumb"><a href="#inicio">Inicio</a> › <a href="#${u.id}">${u.es}</a></p><h1>${t.es}</h1><p class="en">${t.en}</p>
- <nav class="subs" aria-label="Subtemas">${t.pages.map((p,i)=>{const s=t.id+'-'+(i+1);return `<a class="chip${seen.has(s)?' done':''}" href="#${s}"${s===id?' aria-current="page"':''}>${p[0]}</a>`}).join('')}</nav></div></section>
- <article class="page"><div class="wrap"><h2>${t.pages[j][0]}</h2>${t.pages[j][1]}</div></article>
+ <nav class="subs" aria-label="Subtemas">${t.pages.map((p,i)=>{const s=t.id+'-'+(i+1);return `<a class="chip${seen.has(s)?' done':''}" href="#${s}"${s===id?' aria-current="page"':''}>${lb(p[0])}</a>`}).join('')}</nav></div></section>
+ <article class="page"><div class="wrap"><h2>${lb(t.pages[j][0])}</h2>${t.pages[j][1]}</div></article>
  <nav class="pn wrap" aria-label="Páginas">${lab(pv,'pv')}${lab(nx,'nx')}</nav></div>`};
 
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
