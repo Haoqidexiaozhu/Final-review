@@ -109,6 +109,25 @@ table{border-collapse:collapse;width:100%}
 .qc details[open] summary::after{content:"Ocultar"}
 .qc details p{margin:0;padding:0 16px 14px;color:var(--link);font-weight:500}
 .pick .chips{margin:6px 0 10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.jump button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#fff6f1;color:#24140c;cursor:pointer}
+.jump button:hover{background:#fff}
+.jump .tr{opacity:.7}
+.fsec{margin:0 0 40px}
+.fsec>h2{font-size:clamp(24px,3.5vw,32px);line-height:1.1;margin:0 0 14px}
+.fsec>h2 .tr{font-size:.62em}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.fc{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.fc h3{margin:0 0 12px;font-size:19px;line-height:1.2}
+.fc .cj{margin-top:12px}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.tk{display:inline-flex;flex-direction:column;align-items:center;text-align:center;background:var(--tint);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:17px;line-height:1.2}
+.tk.o{background:var(--or);color:#24140c}
+.tk small{font-weight:400;font-size:12px;opacity:.8}
+.tk small:empty{display:none}
+.op{font-size:20px;font-weight:700;color:var(--mut)}
+.fl{margin:6px 0;font-size:15px}
+.cta{margin-inline-end:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cta{display:inline-flex;align-items:center;gap:4px;min-height:48px;margin-top:18px;padding:0 20px;border-radius:999px;background:var(--on);color:#fff6f1;text-decoration:none;font-weight:500}
 .cta .tr{opacity:.8}
@@ -250,6 +269,45 @@ const conjView=()=>`<section class="uhead view"><div class="in"><p class="crumb"
  <section class="vbar"><div class="wrap"><label for="vq" class="sr">Buscar verbo</label><input id="vq" type="search" placeholder="Buscar / (Search): dormir, to sleep…" autocomplete="off" spellcheck="false"><div class="vf" role="group" aria-label="Filtro">${VF.map(([k,e,n],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${e}<span class="tr"> / (${n})</span></button>`).join('')}</div><p class="vn" id="vn" aria-live="polite">${VB.length} verbos</p></div></section>
  <section class="band"><div class="wrap"><div class="vgrid">${VB.map(vcard).join('')}</div><p class="vempty" id="vempty" hidden>No hay verbos con ese nombre / (No verbs match).</p></div></section>`;
 const vfilter=()=>{const q=norm(document.getElementById('vq').value).trim();const f=document.querySelector('.vf [aria-pressed=true]').dataset.f;let n=0;document.querySelectorAll('.vc').forEach(c=>{const ok=(f==='all'||c.dataset.t.split(' ').includes(f))&&(!q||c.dataset.k.includes(q));c.hidden=!ok;if(ok)n++});document.getElementById('vn').textContent=n+' verbos';document.getElementById('vempty').hidden=n>0};
+
+
+/* ---------- formulas page ---------- */
+const tk=(a,b,o)=>`<span class="tk${o?' o':''}">${a}<small>${b}</small></span>`;
+const op=t=>`<span class="op">${t}</span>`;
+const fx=(...q)=>`<div class="fx">${q.join('')}</div>`;
+const fl=t=>`<p class="fl">${t}</p>`;
+const fc=(es,en,body)=>`<article class="fc"><h3>${es}<span class="tr"> / (${en})</span></h3>${body}</article>`;
+const fs=(id,es,en,cards)=>`<section class="fsec" id="${id}"><h2>${es}<span class="tr"> / (${en})</span></h2><div class="fgrid">${cards.join('')}</div></section>`;
+const FJ=[['f-term','Terminaciones','Endings'],['f-pres','Presente','Present'],['f-prog','Presente progresivo','Present progressive'],['f-fut','Futuro próximo','Near future'],['f-pret','Pretérito','Preterit']];
+const formView=()=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>Todas las fórmulas<span class="tr"> / (All formulas)</span></h1><p class="sub">Cómo se forma cada tiempo verbal del repaso / (How every tense in the review is built).</p>
+ <div class="jump">${FJ.map(([i,e,n])=>`<button type="button" data-go="${i}">${e}<span class="tr"> / (${n})</span></button>`).join('')}</div></div></section>
+ <div class="band"><div class="wrap">
+ <section class="fsec" id="f-term"><h2>Las terminaciones<span class="tr"> / (All endings at a glance)</span></h2>
+  ${fl('<b>raíz</b> (stem) = infinitive minus -ar / -er / -ir: <b>habl</b>ar, <b>com</b>er, <b>viv</b>ir')}
+  ${tb(['Persona','Presente -ar','Presente -er','Presente -ir','Pretérito -ar','Pretérito -er / -ir'],P.map((q,i)=>[q,'-'+END.ar[i],'-'+END.er[i],'-'+END.ir[i],'-'+PT[i],'-'+PE[i]]),true)}</section>
+ ${fs('f-pres','El presente','Present tense',[
+  fc('Verbos regulares','Regular verbs',fx(tk('raíz','stem'),op('+'),tk('terminación','ending',1))+fl('-ar: -o, -as, -a, -amos, -áis, -an<br>-er: -o, -es, -e, -emos, -éis, -en<br>-ir: -o, -es, -e, -imos, -ís, -en')+x('habl + o = hablo · com + emos = comemos','I speak · we eat')),
+  fc('Cambio de raíz','Stem change',fx(tk('raíz cambiada','changed stem'),op('+'),tk('terminación','ending',1))+fl('Changes in <b>yo, tú, él, ellos</b>. Never in nosotros or vosotros.')+fl('<b>e → ie</b> · <b>o → ue</b> · <b>e → i</b> · <b>u → ue</b> (only jugar)')+cj('pensar',presStem('pensar','e>ie'),'e → ie')),
+  fc('Irregular en yo','Irregular yo form',fx(tk('yo','irregular'),op('+'),tk('tú … ellos','regular',1))+tb(['Patrón','Verbos'],[['-go','hago, pongo, salgo, traigo, digo, tengo, vengo, oigo'],['-oy','doy, estoy, voy, soy'],['-zco','conozco, conduzco, traduzco'],['otros','sé, veo']])+note('Ojo:','decir, tener, venir, oír, ir and ser also change in other persons.')),
+  fc('Verbos reflexivos','Reflexive verbs',fx(tk('me · te · se · nos · os · se','pronoun'),op('+'),tk('verbo conjugado','conjugated verb',1))+fl('The pronoun goes before the conjugated verb, or is attached to an infinitive or a gerund.')+x('me levanto · nos levantamos · Voy a levantarme.','I get up · we get up · I’m going to get up.'))
+ ])}
+ ${fs('f-prog','Presente progresivo','Present progressive: action happening now',[
+  fc('La fórmula','The formula',fx(tk('estar','present tense'),op('+'),tk('gerundio','-ing form',1))+fl('estoy, estás, está, estamos, estáis, están')+x('Estoy estudiando. · Estamos leyendo.','I am studying. · We are reading.')),
+  fc('El gerundio','The -ing form',tb(['Infinitivo','Gerundio','Ejemplo'],[['-ar','-ando','hablar → hablando'],['-er / -ir','-iendo','comer → comiendo'],['vowel + -er / -ir','-yendo','leer → leyendo · oír → oyendo'],['-ir stem change','e → i · o → u','pedir → pidiendo · dormir → durmiendo']],true))
+ ])}
+ ${fs('f-fut','Futuro próximo','Near future: going to',[
+  fc('La fórmula','The formula',fx(tk('ir','present tense'),op('+'),tk('a','to'),op('+'),tk('infinitivo','-ar / -er / -ir',1))+fl('voy, vas, va, vamos, vais, van')+x('Voy a estudiar mañana.','I am going to study tomorrow.')),
+  fc('Más fórmulas con infinitivo','More infinitive formulas',fx(tk('tener que','have to'),op('+'),tk('infinitivo','',1))+fx(tk('desear · necesitar','want · need'),op('+'),tk('infinitivo','',1))+xs(['Tengo que estudiar.','I have to study.'],['Necesito descansar.','I need to rest.']))
+ ])}
+ ${fs('f-pret','El pretérito','Preterit: completed past actions',[
+  fc('Verbos regulares','Regular verbs',fx(tk('raíz','stem'),op('+'),tk('terminación','ending',1))+fl('-ar: -é, -aste, -ó, -amos, -asteis, -aron<br>-er / -ir: -í, -iste, -ió, -imos, -isteis, -ieron')+x('hablé · comí · viví','I spoke · I ate · I lived')),
+  fc('Cambios de ortografía','Spelling changes',tb(['Verbo','Cambio','Ejemplo'],[['-car','yo: -qué','buscar → busqué'],['-gar','yo: -gué','pagar → pagué'],['-zar','yo: -cé','empezar → empecé'],['vowel + -er / -ir','él, ellos: -yó, -yeron','leer → leyó, leyeron']],true)),
+  fc('Raíces irregulares','Irregular stems',fx(tk('raíz irregular','irregular stem'),op('+'),tk('-e, -iste, -o, -imos, -isteis, -ieron','no accents',1))+fl('anduv- · estuv- · hic- (hizo) · pud- · pus- · quis- · sup- · tuv- · vin-')+fl('<b>j-stems</b> end in <b>-eron</b>: dij- · traj- · conduj- · traduj- → dijeron, trajeron')),
+  fc('Totalmente irregulares','Completely irregular',tb(['Persona','ir / ser','dar','ver'],P.map((q,i)=>[q,V.pretIrr['ir / ser'].f[i],V.pretIrr.dar.f[i],V.pretIrr.ver.f[i]]),true)),
+  fc('Cambio de raíz (-ir)','Stem change (-ir verbs only)',fx(tk('él · ellos','only these'),op('+'),tk('e → i · o → u','stem change',1))+fl('-ar and -er stem changers are regular in the preterit.')+x('pedir → pidió, pidieron · dormir → durmió, durmieron','asked for · slept'))
+ ])}
+ <p><a class="more" href="#conjugaciones">Ver todas las conjugaciones<span class="tr"> / (See all conjugations)</span> →</a></p>
+ </div></div>`;
 
 /* ---------- content ---------- */
 const TR={'Las terminaciones':'Endings','Vocabulario -ar':'-ar vocabulary','Vocabulario -er / -ir':'-er / -ir vocabulary','Repaso rápido':'Quick review','La idea':'The idea','Expresiones con infinitivo':'Expressions with the infinitive','El verbo ir':'The verb “to go”','El futuro próximo':'The near future','Irregular en yo':'Irregular in the yo form','Más cambios':'More changes','Tablas completas':'Full tables','La regla':'The rule','E → IE':'e changes to ie','O → UE':'o changes to ue','E → I':'e changes to i','Posición del pronombre':'Position of the pronoun','Ropa y cuerpo':'Clothing and body','Vocabulario':'Vocabulary','La estructura':'The structure','Formar el gerundio':'Forming the -ing form','Gerundios especiales':'Special -ing forms','¡Cuidado!':'Watch out!','Género y número':'Gender and number','Formas cortas':'Short forms','Posición':'Position','Bueno vs. bien':'Good vs. well','Las formas':'The forms','Las reglas':'The rules','Su y “de él”':'Su and “de él” (his, hers)','La a personal':'The personal a','Excepciones':'Exceptions','Al y del':'Al and del (contractions)','La posesión con de':'Possession with de','Adjetivos':'Adjectives','Pronombres':'Pronouns','Formas neutras':'Neuter forms','Usos de ser':'Uses of ser','Usos de estar':'Uses of estar','Cambia el significado':'The meaning changes','Saber':'To know (facts, how to)','Conocer':'To know (people, places)','¿Cuál uso?':'Which one do I use?','¿Qué es?':'What is it?','Los pronombres':'The pronouns','Siempre el pronombre':'Always use the pronoun','Cómo funciona':'How it works','A mí, a ti…':'To me, to you…','Con infinitivos':'With infinitives','El orden: RID':'The order: RID','Le / les → se':'Le / les become se','Posición y acentos':'Position and accents','Lo para una idea':'Lo for a whole idea','Más / menos … que':'More / less … than','Mejor y peor':'Better and worse','Tan … como':'As … as','Tanto … como':'As much / as many … as','Las palabras':'The words','Alguien y nadie':'Someone and no one','Alguno y ninguno':'Some and none','La doble negación':'The double negative','Uso y terminaciones':'Use and endings','Sin cambio de raíz':'No stem change','Leer, oír, creer':'To read, to hear, to believe','-car, -gar, -zar':'Verbs ending in -car, -gar, -zar','Raíces irregulares':'Irregular stems','Raíces en j':'Stems ending in j','Hacer, ir, ser, dar, ver':'To do, to go, to be, to give, to see','Los verbos':'The verbs'};
@@ -526,7 +584,7 @@ const bridge=()=>{const n=6,m=20,pw=16,aw=(1000-2*m-(n+1)*pw)/n;let arches='',po
  for(let x=m;x<=1000-m;x+=40)posts+=`<rect x="${x}" y="42" width="5" height="26" fill="#24140c"/>`;
  return `<svg viewBox="0 0 1000 230" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><circle cx="860" cy="70" r="46" fill="#f3b196"/><rect x="${m}" y="40" width="${1000-2*m}" height="5" fill="#24140c"/>${posts}<rect x="0" y="66" width="1000" height="22" rx="3" fill="#24140c"/><rect x="${m}" y="88" width="${1000-2*m}" height="112" fill="#3a2117"/>${arches}<rect x="0" y="66" width="1000" height="4" fill="#f6c2ab" opacity=".6"/><g stroke="#24140c" stroke-width="3" stroke-linecap="round" opacity=".35"><path d="M30 214h120M220 214h200M500 214h150M720 214h240"/><path d="M90 225h140M330 225h120M560 225h220"/></g></svg>`};
 
-const home=()=>`<section class="hero view"><div class="in"><h1>FINAL REVIEW</h1><p class="sub">Un puente: repaso de gramática de <i>Vistas 1</i> a <i>Vistas 2</i> · ${U.length} unidades · ${U.reduce((s,u)=>s+u.topics.length,0)} temas</p><a class="cta" href="#conjugaciones">Todas las conjugaciones<span class="tr"> / (All conjugations)</span> →</a></div>${bridge()}</section>
+const home=()=>`<section class="hero view"><div class="in"><h1>FINAL REVIEW</h1><p class="sub">Un puente: repaso de gramática de <i>Vistas 1</i> a <i>Vistas 2</i> · ${U.length} unidades · ${U.reduce((s,u)=>s+u.topics.length,0)} temas</p><a class="cta" href="#formulas">Todas las fórmulas<span class="tr"> / (All formulas)</span> →</a> <a class="cta" href="#conjugaciones">Todas las conjugaciones<span class="tr"> / (All conjugations)</span> →</a></div>${bridge()}</section>
  <section class="band"><div class="wrap"><h2 class="h2">Elige una unidad</h2><div class="units">${U.map(u=>`<a class="unit" href="#${u.id}"><h3>${u.es}</h3><p class="en">${u.en}</p><ul>${u.topics.map(t=>`<li>${t.es}</li>`).join('')}</ul><p class="prog">${prog(u)}</p></a>`).join('')}</div></div></section>`;
 
 const unit=u=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>${u.es}</h1><p class="sub">${u.en}</p></div></section>
@@ -541,13 +599,13 @@ const page=id=>{const{u,t,j}=PG[id],k=ALL.indexOf(id),pv=ALL[k-1],nx=ALL[k+1];
 
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
 const render=()=>{const h=decodeURIComponent(location.hash.slice(1));let cur=null,html;
- if(PG[h]){seen.add(h);save();cur=PG[h].u.id;html=page(h)}else if(UM[h]){cur=h;html=unit(UM[h])}else if(h==='conjugaciones'){cur=h;html=conjView()}else html=home();
- tabs.innerHTML=U.map(u=>`<a class="tab" href="#${u.id}" aria-current="${u.id===cur}">${u.es}</a>`).join('')+`<a class="tab" href="#conjugaciones" aria-current="${cur==='conjugaciones'}">Conjugaciones</a>`;
+ if(PG[h]){seen.add(h);save();cur=PG[h].u.id;html=page(h)}else if(UM[h]){cur=h;html=unit(UM[h])}else if(h==='conjugaciones'){cur=h;html=conjView()}else if(h==='formulas'){cur=h;html=formView()}else html=home();
+ tabs.innerHTML=U.map(u=>`<a class="tab" href="#${u.id}" aria-current="${u.id===cur}">${u.es}</a>`).join('')+`<a class="tab" href="#formulas" aria-current="${cur==='formulas'}">Fórmulas</a><a class="tab" href="#conjugaciones" aria-current="${cur==='conjugaciones'}">Conjugaciones</a>`;
  app.innerHTML=html;window.scrollTo(0,0);
  const a=tabs.querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
  const s=app.querySelector('.subs [aria-current=page]');if(s)s.scrollIntoView({block:'nearest',inline:'center'});
- document.title=PG[h]?PG[h].t.es+' · FINAL REVIEW':UM[h]?UM[h].es+' · FINAL REVIEW':h==='conjugaciones'?'Conjugaciones · FINAL REVIEW':'FINAL REVIEW'};
-document.addEventListener('click',e=>{const fb=e.target.closest('.vf button');if(fb){document.querySelectorAll('.vf button').forEach(o=>o.setAttribute('aria-pressed',String(o===fb)));vfilter();return}const b=e.target.closest('.pick button');if(!b)return;const pk=b.closest('.pick');pk.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));const d=V[pk.dataset.set][b.dataset.v];pk.querySelector('.pane').innerHTML=cj(b.dataset.v,d.f,d.n)});
+ document.title=PG[h]?PG[h].t.es+' · FINAL REVIEW':UM[h]?UM[h].es+' · FINAL REVIEW':h==='conjugaciones'?'Conjugaciones · FINAL REVIEW':h==='formulas'?'Fórmulas · FINAL REVIEW':'FINAL REVIEW'};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const el=document.getElementById(g.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}const fb=e.target.closest('.vf button');if(fb){document.querySelectorAll('.vf button').forEach(o=>o.setAttribute('aria-pressed',String(o===fb)));vfilter();return}const b=e.target.closest('.pick button');if(!b)return;const pk=b.closest('.pick');pk.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));const d=V[pk.dataset.set][b.dataset.v];pk.querySelector('.pane').innerHTML=cj(b.dataset.v,d.f,d.n)});
 document.addEventListener('keydown',e=>{const h=location.hash.slice(1);if(!PG[h]||e.altKey||e.metaKey||e.ctrlKey)return;const k=ALL.indexOf(h);if(e.key==='ArrowRight'&&ALL[k+1])location.hash=ALL[k+1];if(e.key==='ArrowLeft'&&ALL[k-1])location.hash=ALL[k-1]});
 document.addEventListener('input',e=>{if(e.target.id==='vq')vfilter()});
 addEventListener('hashchange',render);
