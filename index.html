@@ -114,6 +114,7 @@ table{border-collapse:collapse;width:100%}
 .jump button:hover{background:#fff}
 .jump .tr{opacity:.7}
 .fsec{margin:0 0 40px}
+.cjg.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));max-width:none}
 .fsec>h2{font-size:clamp(24px,3.5vw,32px);line-height:1.1;margin:0 0 14px}
 .fsec>h2 .tr{font-size:.62em}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
@@ -278,33 +279,65 @@ const fx=(...q)=>`<div class="fx">${q.join('')}</div>`;
 const fl=t=>`<p class="fl">${t}</p>`;
 const fc=(es,en,body)=>`<article class="fc"><h3>${es}<span class="tr"> / (${en})</span></h3>${body}</article>`;
 const fs=(id,es,en,cards)=>`<section class="fsec" id="${id}"><h2>${es}<span class="tr"> / (${en})</span></h2><div class="fgrid">${cards.join('')}</div></section>`;
-const FJ=[['f-term','Terminaciones','Endings'],['f-pres','Presente','Present'],['f-prog','Presente progresivo','Present progressive'],['f-fut','Futuro próximo','Near future'],['f-pret','Pretérito','Preterit']];
-const formView=()=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>Todas las fórmulas<span class="tr"> / (All formulas)</span></h1><p class="sub">Cómo se forma cada tiempo verbal del repaso / (How every tense in the review is built).</p>
+const IA=['aba','abas','aba','ábamos','abais','aban'],IE=['ía','ías','ía','íamos','íais','ían'],FU=['é','ás','á','emos','éis','án'],CO=['ía','ías','ía','íamos','íais','ían'];
+const HB={pres:['he','has','ha','hemos','habéis','han'],imp:['había','habías','había','habíamos','habíais','habían'],fut:['habré','habrás','habrá','habremos','habréis','habrán'],cond:['habría','habrías','habría','habríamos','habríais','habrían']};
+const FJ=[['f-term','Terminaciones','Endings'],['f-pres','Presente','Present'],['f-pret','Pretérito','Preterit'],['f-imp','Imperfecto','Imperfect'],['f-fut','Futuro','Future'],['f-cond','Condicional','Conditional'],['f-cerca','Futuro y pasado cercano','Near future and near past'],['f-perf','Haber + participio','Perfect tenses'],['f-imper','Imperativo','Commands'],['f-adv','Adverbios','Adverbs']];
+const formView=()=>`<section class="uhead view"><div class="in"><p class="crumb"><a href="#inicio">Inicio</a></p><h1>Todas las fórmulas<span class="tr"> / (All formulas)</span></h1><p class="sub">Cómo se forma cada tiempo verbal / (How every tense is built).</p>
  <div class="jump">${FJ.map(([i,e,n])=>`<button type="button" data-go="${i}">${e}<span class="tr"> / (${n})</span></button>`).join('')}</div></div></section>
  <div class="band"><div class="wrap">
  <section class="fsec" id="f-term"><h2>Las terminaciones<span class="tr"> / (All endings at a glance)</span></h2>
-  ${fl('<b>raíz</b> (stem) = infinitive minus -ar / -er / -ir: <b>habl</b>ar, <b>com</b>er, <b>viv</b>ir')}
-  ${tb(['Persona','Presente -ar','Presente -er','Presente -ir','Pretérito -ar','Pretérito -er / -ir'],P.map((q,i)=>[q,'-'+END.ar[i],'-'+END.er[i],'-'+END.ir[i],'-'+PT[i],'-'+PE[i]]),true)}</section>
- ${fs('f-pres','El presente','Present tense',[
+  ${fl('<b>raíz</b> (stem) = infinitive minus -ar / -er / -ir: <b>habl</b>ar, <b>com</b>er, <b>viv</b>ir. Futuro and condicional add the endings to the <b>whole infinitive</b>.')}
+  <div class="cjg wide">${tb(['Persona','Presente -ar','Presente -er','Presente -ir','Pretérito -ar','Pretérito -er / -ir'],P.map((q,i)=>[q,'-'+END.ar[i],'-'+END.er[i],'-'+END.ir[i],'-'+PT[i],'-'+PE[i]]),true)}
+  ${tb(['Persona','Imperfecto -ar','Imperfecto -er / -ir','Futuro (infinitivo +)','Condicional (infinitivo +)'],P.map((q,i)=>[q,'-'+IA[i],'-'+IE[i],'-'+FU[i],'-'+CO[i]]),true)}</div></section>
+ ${fs('f-pres','Presente','Present: now, habits, facts',[
   fc('Verbos regulares','Regular verbs',fx(tk('raíz','stem'),op('+'),tk('terminación','ending',1))+fl('-ar: -o, -as, -a, -amos, -áis, -an<br>-er: -o, -es, -e, -emos, -éis, -en<br>-ir: -o, -es, -e, -imos, -ís, -en')+x('habl + o = hablo · com + emos = comemos','I speak · we eat')),
   fc('Cambio de raíz','Stem change',fx(tk('raíz cambiada','changed stem'),op('+'),tk('terminación','ending',1))+fl('Changes in <b>yo, tú, él, ellos</b>. Never in nosotros or vosotros.')+fl('<b>e → ie</b> · <b>o → ue</b> · <b>e → i</b> · <b>u → ue</b> (only jugar)')+cj('pensar',presStem('pensar','e>ie'),'e → ie')),
   fc('Irregular en yo','Irregular yo form',fx(tk('yo','irregular'),op('+'),tk('tú … ellos','regular',1))+tb(['Patrón','Verbos'],[['-go','hago, pongo, salgo, traigo, digo, tengo, vengo, oigo'],['-oy','doy, estoy, voy, soy'],['-zco','conozco, conduzco, traduzco'],['otros','sé, veo']])+note('Ojo:','decir, tener, venir, oír, ir and ser also change in other persons.')),
-  fc('Verbos reflexivos','Reflexive verbs',fx(tk('me · te · se · nos · os · se','pronoun'),op('+'),tk('verbo conjugado','conjugated verb',1))+fl('The pronoun goes before the conjugated verb, or is attached to an infinitive or a gerund.')+x('me levanto · nos levantamos · Voy a levantarme.','I get up · we get up · I’m going to get up.'))
+  fc('Verbos reflexivos','Reflexive verbs',fx(tk('me · te · se · nos · os · se','pronoun'),op('+'),tk('verbo conjugado','conjugated verb',1))+fl('The pronoun goes before the conjugated verb, or is attached to an infinitive or a gerund.')+x('me levanto · nos levantamos · Voy a levantarme.','I get up · we get up · I’m going to get up.')),
+  fc('Presente progresivo','Present progressive: happening right now',fx(tk('estar','present tense'),op('+'),tk('gerundio','-ing form',1))+fl('estoy, estás, está, estamos, estáis, están')+tb(['Infinitivo','Gerundio','Ejemplo'],[['-ar','-ando','hablar → hablando'],['-er / -ir','-iendo','comer → comiendo'],['vowel + -er / -ir','-yendo','leer → leyendo'],['-ir stem change','e → i · o → u','pedir → pidiendo · dormir → durmiendo']],true))
  ])}
- ${fs('f-prog','Presente progresivo','Present progressive: action happening now',[
-  fc('La fórmula','The formula',fx(tk('estar','present tense'),op('+'),tk('gerundio','-ing form',1))+fl('estoy, estás, está, estamos, estáis, están')+x('Estoy estudiando. · Estamos leyendo.','I am studying. · We are reading.')),
-  fc('El gerundio','The -ing form',tb(['Infinitivo','Gerundio','Ejemplo'],[['-ar','-ando','hablar → hablando'],['-er / -ir','-iendo','comer → comiendo'],['vowel + -er / -ir','-yendo','leer → leyendo · oír → oyendo'],['-ir stem change','e → i · o → u','pedir → pidiendo · dormir → durmiendo']],true))
- ])}
- ${fs('f-fut','Futuro próximo','Near future: going to',[
-  fc('La fórmula','The formula',fx(tk('ir','present tense'),op('+'),tk('a','to'),op('+'),tk('infinitivo','-ar / -er / -ir',1))+fl('voy, vas, va, vamos, vais, van')+x('Voy a estudiar mañana.','I am going to study tomorrow.')),
-  fc('Más fórmulas con infinitivo','More infinitive formulas',fx(tk('tener que','have to'),op('+'),tk('infinitivo','',1))+fx(tk('desear · necesitar','want · need'),op('+'),tk('infinitivo','',1))+xs(['Tengo que estudiar.','I have to study.'],['Necesito descansar.','I need to rest.']))
- ])}
- ${fs('f-pret','El pretérito','Preterit: completed past actions',[
+ ${fs('f-pret','Pretérito','Preterit: completed past actions',[
   fc('Verbos regulares','Regular verbs',fx(tk('raíz','stem'),op('+'),tk('terminación','ending',1))+fl('-ar: -é, -aste, -ó, -amos, -asteis, -aron<br>-er / -ir: -í, -iste, -ió, -imos, -isteis, -ieron')+x('hablé · comí · viví','I spoke · I ate · I lived')),
   fc('Cambios de ortografía','Spelling changes',tb(['Verbo','Cambio','Ejemplo'],[['-car','yo: -qué','buscar → busqué'],['-gar','yo: -gué','pagar → pagué'],['-zar','yo: -cé','empezar → empecé'],['vowel + -er / -ir','él, ellos: -yó, -yeron','leer → leyó, leyeron']],true)),
   fc('Raíces irregulares','Irregular stems',fx(tk('raíz irregular','irregular stem'),op('+'),tk('-e, -iste, -o, -imos, -isteis, -ieron','no accents',1))+fl('anduv- · estuv- · hic- (hizo) · pud- · pus- · quis- · sup- · tuv- · vin-')+fl('<b>j-stems</b> end in <b>-eron</b>: dij- · traj- · conduj- · traduj- → dijeron, trajeron')),
   fc('Totalmente irregulares','Completely irregular',tb(['Persona','ir / ser','dar','ver'],P.map((q,i)=>[q,V.pretIrr['ir / ser'].f[i],V.pretIrr.dar.f[i],V.pretIrr.ver.f[i]]),true)),
   fc('Cambio de raíz (-ir)','Stem change (-ir verbs only)',fx(tk('él · ellos','only these'),op('+'),tk('e → i · o → u','stem change',1))+fl('-ar and -er stem changers are regular in the preterit.')+x('pedir → pidió, pidieron · dormir → durmió, durmieron','asked for · slept'))
+ ])}
+ ${fs('f-imp','Imperfecto','Imperfect: used to / was doing, descriptions',[
+  fc('Verbos regulares','Regular verbs',fx(tk('raíz','stem'),op('+'),tk('terminación','ending',1))+fl('-ar: -aba, -abas, -aba, -ábamos, -abais, -aban<br>-er / -ir: -ía, -ías, -ía, -íamos, -íais, -ían')+grid(cj('hablar',IA.map(e=>'habl'+e)),cj('comer',IE.map(e=>'com'+e)))+fl('No stem changes in the imperfect: dormir → dormía, pensar → pensaba.')),
+  fc('Solo tres irregulares','Only three irregular verbs',tb(['Persona','ir','ser','ver'],P.map((q,i)=>[q,['iba','ibas','iba','íbamos','ibais','iban'][i],['era','eras','era','éramos','erais','eran'][i],['veía','veías','veía','veíamos','veíais','veían'][i]]),true)+xs(['De niño, iba a la playa todos los veranos.','As a child, I used to go to the beach every summer.'],['Era la una y llovía.','It was one o’clock and it was raining.']))
+ ])}
+ ${fs('f-fut','Futuro','Future: will do',[
+  fc('Verbos regulares','Regular verbs',fx(tk('infinitivo','whole verb'),op('+'),tk('-é, -ás, -á, -emos, -éis, -án','same for -ar, -er, -ir',1))+cj('hablar',FU.map(e=>'hablar'+e))+x('Mañana estudiaré.','Tomorrow I will study.')),
+  fc('Raíces irregulares','Irregular stems',fx(tk('raíz irregular','irregular stem'),op('+'),tk('-é, -ás, -á, -emos, -éis, -án','same endings',1))+tb(['Infinitivo','Raíz','yo'],[['decir','dir-','diré'],['hacer','har-','haré'],['poder','podr-','podré'],['poner','pondr-','pondré'],['querer','querr-','querré'],['saber','sabr-','sabré'],['salir','saldr-','saldré'],['tener','tendr-','tendré'],['venir','vendr-','vendré'],['haber','habr-','habré']]))
+ ])}
+ ${fs('f-cond','Condicional','Conditional: would do',[
+  fc('Verbos regulares','Regular verbs',fx(tk('infinitivo','whole verb'),op('+'),tk('-ía, -ías, -ía, -íamos, -íais, -ían','same for -ar, -er, -ir',1))+cj('vivir',CO.map(e=>'vivir'+e))+x('Me gustaría viajar a Chile.','I would like to travel to Chile.')),
+  fc('Raíces irregulares','Irregular stems',fx(tk('raíz del futuro','same stems as the future'),op('+'),tk('-ía, -ías, -ía…','conditional endings',1))+fl('diría · haría · podría · pondría · querría · sabría · saldría · tendría · vendría · habría')+x('¿Podrías ayudarme?','Could you help me?'))
+ ])}
+ ${fs('f-cerca','Futuro cercano y pasado cercano','Near future and near past',[
+  fc('Futuro cercano','Near future: going to',fx(tk('ir','present tense'),op('+'),tk('a','to'),op('+'),tk('infinitivo','-ar / -er / -ir',1))+fl('voy, vas, va, vamos, vais, van')+x('Voy a estudiar mañana.','I am going to study tomorrow.')),
+  fc('Pasado cercano','Near past: just did',fx(tk('acabar','present tense'),op('+'),tk('de','of'),op('+'),tk('infinitivo','-ar / -er / -ir',1))+fl('acabo, acabas, acaba, acabamos, acabáis, acaban')+xs(['Acabo de comer.','I just ate.'],['Acabamos de llegar.','We just arrived.'])),
+  fc('Más fórmulas con infinitivo','More infinitive formulas',fx(tk('tener que','have to'),op('+'),tk('infinitivo','',1))+fx(tk('desear · necesitar','want · need'),op('+'),tk('infinitivo','',1))+xs(['Tengo que estudiar.','I have to study.'],['Necesito descansar.','I need to rest.']))
+ ])}
+ ${fs('f-perf','Haber + participio pasado','The four perfect tenses',[
+  fc('La fórmula','The formula',fx(tk('haber','conjugated'),op('+'),tk('participio pasado','-ado / -ido',1))+fl('Only <b>haber</b> changes. The participle always ends in <b>-o</b>. Object and reflexive pronouns go before haber: <i>Me he levantado. Lo he visto.</i>')),
+  fc('El participio pasado','The past participle',tb(['Infinitivo','Participio','Ejemplo'],[['-ar','-ado','hablar → hablado'],['-er / -ir','-ido','comer → comido · vivir → vivido'],['vowel + -er / -ir','-ído','leer → leído · oír → oído · traer → traído']],true)+fl('<b>Irregular:</b> abrir → abierto · decir → dicho · escribir → escrito · hacer → hecho · morir → muerto · poner → puesto · romper → roto · ver → visto · volver → vuelto')),
+  fc('Pretérito perfecto','Present perfect: have done',fx(tk('he, has, ha…','haber, present'),op('+'),tk('participio','',1))+fl('he, has, ha, hemos, habéis, han')+x('He comido.','I have eaten.')),
+  fc('Pretérito pluscuamperfecto','Past perfect: had done',fx(tk('había, habías…','haber, imperfect'),op('+'),tk('participio','',1))+fl('había, habías, había, habíamos, habíais, habían')+x('Había comido.','I had eaten.')),
+  fc('Futuro perfecto','Future perfect: will have done',fx(tk('habré, habrás…','haber, future'),op('+'),tk('participio','',1))+fl('habré, habrás, habrá, habremos, habréis, habrán')+x('Habré comido.','I will have eaten.')),
+  fc('Condicional perfecto','Conditional perfect: would have done',fx(tk('habría, habrías…','haber, conditional'),op('+'),tk('participio','',1))+fl('habría, habrías, habría, habríamos, habríais, habrían')+x('Habría comido.','I would have eaten.')),
+  fc('Las cuatro juntas','All four together (hablar)',tb(['Persona','Perfecto','Pluscuamperfecto','Futuro perfecto','Condicional perfecto'],P.map((q,i)=>[q,HB.pres[i]+' hablado',HB.imp[i]+' hablado',HB.fut[i]+' hablado',HB.cond[i]+' hablado']),true))
+ ])}
+ ${fs('f-imper','Imperativo','Commands',[
+  fc('Tú afirmativo','Affirmative tú',fx(tk('forma de él','él form, present',1))+fl('habla · come · escribe · cierra · duerme')+fl('<b>Irregular:</b> decir → di · hacer → haz · ir → ve · poner → pon · salir → sal · ser → sé · tener → ten · venir → ven')),
+  fc('Ud., Uds., nosotros y negativos','Formal, let’s, and negative',fx(tk('yo − o','yo form minus -o'),op('+'),tk('vocal opuesta','-ar → e · -er / -ir → a',1))+fl('hablo → hable · tengo → tenga · hago → haga')+fl('<b>Irregular:</b> dar → dé · estar → esté · ir → vaya · saber → sepa · ser → sea')+fl('<b>Spelling:</b> -car → -que · -gar → -gue · -zar → -ce')),
+  fc('Las formas','All the forms',tb(['','hablar','comer','escribir'],[['tú +','habla','come','escribe'],['tú −','no hables','no comas','no escribas'],['Ud.','hable','coma','escriba'],['nosotros','hablemos','comamos','escribamos'],['vosotros +','hablad','comed','escribid'],['vosotros −','no habléis','no comáis','no escribáis'],['Uds.','hablen','coman','escriban']],true)),
+  fc('Pronombres','Where pronouns go',fl('<b>Affirmative:</b> attached at the end (add an accent).')+x('Levántate. · Dímelo.','Get up. · Tell it to me.')+fl('<b>Negative:</b> before the verb.')+x('No te levantes. · No me lo digas.','Don’t get up. · Don’t tell it to me.'))
+ ])}
+ ${fs('f-adv','Adverbios','Adverbs',[
+  fc('Adverbios con -mente','Adverbs with -mente (-ly)',fx(tk('adjetivo femenino','feminine singular'),op('+'),tk('-mente','-ly',1))+tb(['Adjetivo','Adverbio'],[['rápido → rápida','rápidamente'],['fácil','fácilmente'],['feliz','felizmente'],['lento, claro','lenta y claramente']])+fl('The adjective keeps its accent. With two adverbs in a row, only the last one takes -mente.')),
+  fc('Irregulares','Irregular adverbs',tb(['Adjetivo','Adverbio'],[['bueno','bien (well)'],['malo','mal (badly)']])+x('Siempre hago la tarea bien.','I always do the homework well.'))
  ])}
  <p><a class="more" href="#conjugaciones">Ver todas las conjugaciones<span class="tr"> / (See all conjugations)</span> →</a></p>
  </div></div>`;
